@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* ============================================================
+   BM Structural — design tokens (taken from the logo)
+   Logo grey #7E8A9A leads (graphite + steel greys).
+   Logo blue #3653A3 is used sparingly: buttons, accent words, small highlights.
+   ============================================================ */
+@theme {
+  --font-sans: "Montserrat", sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  --font-mono: "Montserrat", sans-serif;
+
+  /* graphite greys for dark sections (logo grey, deepened) */
+  --color-navy-950: #1f242b;
+  --color-navy-900: #282e36;
+  --color-navy-800: #323943;
+  --color-navy-700: #3d4551;
+  --color-navy-600: #4a5361;
+
+  /* brand: 50–300 are neutral greys (backgrounds / text on dark),
+     400–700 are the logo blue #3653A3, used only as an accent */
+  --color-brand-50: #f1f3f6;
+  --color-brand-100: #e3e7ec;
+  --color-brand-200: #c9d0d9;
+  --color-brand-300: #a9b3c0;
+  --color-brand-400: #5f79c4;
+  --color-brand-500: #3653a3;
+  --color-brand-600: #2c4589;
+  --color-brand-700: #23376d;
+
+  /* logo grey #7E8A9A (replaces the old brown accent) */
+  --color-oxide-300: #b4bcc7;
+  --color-oxide-500: #7e8a9a;
+  --color-oxide-700: #7e8a9a;
+
+  --color-steel-50: #f5f7fa;
+  --color-steel-100: #eaedf1;
+  --color-steel-200: #d5dae1;
+  --color-steel-300: #b4bcc7;
+  --color-steel-400: #7e8a9a;
+  --color-steel-500: #636e7d;
+  --color-steel-600: #4c5664;
+  --color-steel-700: #3a4350;
+  --color-steel-800: #262d37;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  --animate-overlay-in: overlay-in 0.25s ease-out both;
+  --animate-dialog-in: dialog-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-accordion-down: accordion-down 0.28s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-in;
+}
+
+@keyframes scrollcue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.97);
+  }
+}
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-white font-sans text-steel-700 antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-navy-900;
+    letter-spacing: -0.005em;
+  }
+  ::selection {
+    @apply bg-brand-500 text-white;
+  }
+}
+
+@layer components {
+  /* engineering-drawing grid used behind dark sections */
+  .blueprint {
+    background-image:
+      linear-gradient(rgba(169, 179, 192, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(169, 179, 192, 0.07) 1px, transparent 1px),
+      linear-gradient(rgba(169, 179, 192, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(169, 179, 192, 0.035) 1px, transparent 1px);
+    background-size:
+      96px 96px,
+      96px 96px,
+      24px 24px,
+      24px 24px;
+  }
+  .blueprint-light {
+    background-image:
+      linear-gradient(rgba(126, 138, 154, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(126, 138, 154, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-mono text-[11px] font-medium tracking-[0.18em] text-brand-500 uppercase;
+  }
+}
+
+/* scroll reveal (see components/ui/Reveal.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Radix slider thumb focus ring */
+[role="slider"]:focus-visible {
+  outline: 3px solid rgba(54, 83, 163, 0.35);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* line-drawing animation for PebSketch inside a Reveal */
+.reveal .sk-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.reveal.is-in .sk-line {
+  animation: sk-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes sk-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .sk-line {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+/* ---------- custom cursor (components/Cursor.jsx) ---------- */
+.bm-cursor-ring,
+.bm-cursor-dot {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 300;
+  border-radius: 9999px;
+}
+.bm-cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgba(126, 138, 154, 0.75);
+  display: none;
+  place-items: center;
+  transition:
+    width 0.3s,
+    height 0.3s,
+    margin 0.3s,
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.bm-cursor-ring > span {
+  font:
+    600 11px/1 "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.bm-cursor-ring[data-state="hover"] {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background: rgba(126, 138, 154, 0.12);
+}
+.bm-cursor-ring[data-state="drag"] {
+  width: 80px;
+  height: 80px;
+  margin: -40px 0 0 -40px;
+  background: rgba(54, 83, 163, 0.85);
+  border-color: transparent;
+}
+.bm-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #5f79c4;
+}
+@media (pointer: coarse) {
+  .bm-cursor-ring,
+  .bm-cursor-dot {
+    display: none !important;
+  }
+}
