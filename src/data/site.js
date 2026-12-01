@@ -31,35 +31,37 @@ export const COMPANY = {
    TODO: point each sub-link at its own page or section once it exists
    (for now they scroll to the nearest section on this page). */
 export const NAV = [
+  { label: "Home", href: "#" },
   {
     label: "About Us",
-    href: "#about",
+    href: "#",
     children: [
-      { label: "Company Profile", href: "#about", text: "Who we are and how we work" },
-      { label: "Certificates", href: "#about", text: "Registrations & quality certificates" },
+      { label: "Company Profile", href: "#" },
+      { label: "Certificates", href: "#" },
     ],
   },
   {
     label: "Services",
-    href: "#services",
+    href: "#",
     children: [
-      { label: "Architecture", href: "#services", text: "Planning, layouts & building design" },
-      { label: "Construction", href: "#services", text: "PEB, steel structures & civil works" },
-      { label: "Interiors", href: "#services", text: "Fit-outs for offices & facilities" },
+      { label: "Architecture", href: "#" },
+      { label: "Construction", href: "#" },
+      { label: "Interiors", href: "#" },
     ],
-  },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Estimator", href: "#estimator" },
-  { label: "Process", href: "#process" },
+  }, { label: "Gallery", href: "#" },
+
   {
     label: "Projects",
-    href: "#projects",
+    href: "#",
     children: [
-      { label: "Completed Projects", href: "#projects", text: "Buildings we have handed over" },
-      { label: "Ongoing Projects", href: "#projects", text: "Sites currently under construction" },
+      { label: "Completed Projects", href: "#" },
+      { label: "Ongoing Projects", href: "#" },
     ],
   },
-  { label: "Contact", href: "#contact" },
+
+
+  { label: "Clientele", href: "#" },
+  { label: "Contact", href: "#" },
 ];
 
 /* Turnkey services (from the company's own service list).
