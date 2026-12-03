@@ -6,9 +6,9 @@
    Logo blue #3653A3 is used sparingly: buttons, accent words, small highlights.
    ============================================================ */
 @theme {
-  --font-sans: "Montserrat", sans-serif;
-  --font-display: "Montserrat", sans-serif;
-  --font-mono: "Montserrat", sans-serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 
   /* graphite greys for dark sections (logo grey, deepened) */
   --color-navy-950: #1f242b;
@@ -124,10 +124,10 @@
   /* engineering-drawing grid used behind dark sections */
   .blueprint {
     background-image:
-      linear-gradient(rgba(169, 179, 192, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(169, 179, 192, 0.07) 1px, transparent 1px),
-      linear-gradient(rgba(169, 179, 192, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(169, 179, 192, 0.035) 1px, transparent 1px);
+      linear-gradient(rgba(169,179,192, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(169,179,192, 0.07) 1px, transparent 1px),
+      linear-gradient(rgba(169,179,192, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(169,179,192, 0.035) 1px, transparent 1px);
     background-size:
       96px 96px,
       96px 96px,
@@ -136,8 +136,8 @@
   }
   .blueprint-light {
     background-image:
-      linear-gradient(rgba(126, 138, 154, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(126, 138, 154, 0.06) 1px, transparent 1px);
+      linear-gradient(rgba(126,138,154,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(126,138,154,0.06) 1px, transparent 1px);
     background-size: 32px 32px;
   }
   .container-x {
@@ -163,7 +163,7 @@
 
 /* Radix slider thumb focus ring */
 [role="slider"]:focus-visible {
-  outline: 3px solid rgba(54, 83, 163, 0.35);
+  outline: 3px solid rgba(54,83,163, 0.35);
   outline-offset: 2px;
 }
 
@@ -216,7 +216,7 @@
   width: 36px;
   height: 36px;
   margin: -18px 0 0 -18px;
-  border: 1px solid rgba(126, 138, 154, 0.75);
+  border: 1px solid rgba(126,138,154, 0.75);
   display: none;
   place-items: center;
   transition:
@@ -227,9 +227,7 @@
     border-color 0.3s;
 }
 .bm-cursor-ring > span {
-  font:
-    600 11px/1 "Barlow Condensed",
-    sans-serif;
+  font: 600 11px/1 "Montserrat", sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #fff;
@@ -242,13 +240,13 @@
   width: 60px;
   height: 60px;
   margin: -30px 0 0 -30px;
-  background: rgba(126, 138, 154, 0.12);
+  background: rgba(126,138,154, 0.12);
 }
 .bm-cursor-ring[data-state="drag"] {
   width: 80px;
   height: 80px;
   margin: -40px 0 0 -40px;
-  background: rgba(54, 83, 163, 0.85);
+  background: rgba(54,83,163, 0.85);
   border-color: transparent;
 }
 .bm-cursor-dot {
@@ -262,8 +260,4 @@
   .bm-cursor-dot {
     display: none !important;
   }
-}
-
-.section-title {
-  white-space: pre-line;
 }

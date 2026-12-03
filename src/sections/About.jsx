@@ -43,13 +43,13 @@ export default function About() {
     );
   }, root);
   return (
-    <section ref={root} id="about" className="overflow-hidden py-20">
+    <section ref={root} id="about" className="overflow-hidden py-20 sm:py-8">
       <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         {/* visual: drawing sheet */}
         <Reveal className="relative order-2 lg:order-1">
           <div className="ab-sheet blueprint-light relative border border-steel-200 bg-steel-50 p-6 sm:p-10">
             {/* title block like a drawing sheet */}
-            <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-steel-500 capitalize sm:text-[11px]">
+            <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-steel-500 uppercase">
               <span>DWG · GA-01 · Portal frame</span>
               <span>Scale NTS</span>
             </div>
@@ -78,6 +78,7 @@ export default function About() {
               </div>
             </div>
           </div>
+          {/* floating badge */}
 
           <div className="absolute -top-3 -left-3 h-16 w-16 border-t-4 border-l-4 border-oxide-700 sm:-top-5 sm:-left-5" />
         </Reveal>
@@ -87,7 +88,7 @@ export default function About() {
           <SectionHeading index="01" eyebrow="Who we are" title={ABOUT.title} />
           <Reveal
             delay={100}
-            className="mt-6 space-y-4 text-[14px] leading-relaxed text-steel-500"
+            className="mt-6 space-y-4 text-[17px] leading-relaxed text-steel-500"
           >
             {ABOUT.text.map((t) => (
               <p key={t}>{t}</p>
@@ -101,7 +102,7 @@ export default function About() {
             {ABOUT.points.map((pt) => (
               <li
                 key={pt}
-                className="flex gap-3 border border-steel-200 bg-white p-4 text-[12px] font-medium text-navy-900"
+                className="flex gap-3 border border-steel-200 bg-white p-4 text-[15px] font-medium text-navy-900"
               >
                 <span className="grid size-6 shrink-0 place-items-center bg-brand-50 text-brand-500">
                   <LuCheck size={15} />
@@ -111,7 +112,11 @@ export default function About() {
             ))}
           </Reveal>
           <Reveal delay={240} className="mt-9">
-            <Button href="#process" variant="dark" icon={<LuArrowRight />}>
+            <Button
+              href="about/company-profile"
+              variant="dark"
+              icon={<LuArrowRight />}
+            >
               See how we work
             </Button>
           </Reveal>

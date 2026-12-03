@@ -41,7 +41,8 @@ export default function Stats() {
   return (
     <section
       aria-label="Key figures"
-      className="relative z-10 bg-white pt-12 sm:pt-[90px]"
+      className="relative z-10 bg-white "
+      style={{ paddingTop: "100px" }}
     >
       <div className="container-x">
         <div className="-mt-px grid grid-cols-2 border-x border-b border-steel-200 lg:-mt-12 lg:grid-cols-4 lg:border-t lg:bg-white lg:shadow-[0_30px_60px_-30px_rgba(31,36,43,.35)]">
@@ -51,7 +52,7 @@ export default function Stats() {
               className={`relative px-5 py-7 sm:px-8 sm:py-9 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""} border-steel-200`}
             >
               <span className="absolute top-0 left-0 h-0.5 w-10 bg-brand-500" />
-              <div className="font-display text-[34px] leading-tight font-bold text-navy-900 sm:text-3xl">
+              <div className="font-display text-[34px] leading-tight font-bold text-navy-900 sm:text-5xl">
                 <Counter to={s.value} suffix={s.suffix} />
               </div>
               <div className="mt-1 text-[13px] font-medium tracking-[0.08em] text-steel-500 uppercase">

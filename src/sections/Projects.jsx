@@ -12,6 +12,7 @@ import {
 } from "react-icons/lu";
 import SectionHeading from "../components/ui/SectionHeading";
 import { PROJECTS } from "../data/site";
+import { Link } from "../lib/router";
 import { useQuote } from "../components/QuoteContext";
 import { gsap, useGsap, prefersReducedMotion } from "../lib/gsap";
 
@@ -32,7 +33,9 @@ export default function Projects() {
   const [cat, setCat] = useState("All");
   const [openIdx, setOpenIdx] = useState(null);
   const { openQuote } = useQuote();
-  const list = cat === "All" ? PROJECTS : PROJECTS.filter((p) => p.cat === cat);
+  const list = (
+    cat === "All" ? PROJECTS : PROJECTS.filter((p) => p.cat === cat)
+  ).slice(0, 9); // home shows 9; all on /projects
   const open = openIdx === null ? null : list[openIdx];
 
   // cards rise in whenever the filter changes
@@ -52,7 +55,7 @@ export default function Projects() {
   const step = (d) => setOpenIdx((i) => (i + d + list.length) % list.length);
 
   return (
-    <section ref={root} id="projects" className="py-20 sm:py-8">
+    <section ref={root} id="projects" className="py-20 sm:py-28">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
@@ -60,7 +63,6 @@ export default function Projects() {
             eyebrow="Selected projects"
             title="Steel we've"
             accent="raised."
-            text="Photos from our own sites: buildings, trusses, roofing and solar structures we have fabricated and installed."
           />
           <Tabs.Root value={cat} onValueChange={setCat}>
             <Tabs.List
@@ -117,7 +119,7 @@ export default function Projects() {
 
                   <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                     <h3
-                      className={`font-display leading-tight font-bold text-white uppercase ${feature ? "text-xl sm:text-xl" : "text-l"}`}
+                      className={`font-display leading-tight font-bold text-white capitalize ${feature ? "text-xl sm:text-xl" : "text-xl"}`}
                     >
                       {p.title}
                     </h3>
@@ -134,6 +136,15 @@ export default function Projects() {
               </article>
             );
           })}
+        </div>
+        <div className="mt-10 flex justify-center">
+          <Link
+            to="/projects"
+            className="group inline-flex items-center gap-2.5 border border-navy-900 px-6 py-3.5 font-display text-[15px] font-semibold tracking-[0.08em] text-navy-900 uppercase transition hover:bg-navy-900 hover:text-white"
+          >
+            View all projects{" "}
+            <LuArrowRight className="transition group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
 

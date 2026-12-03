@@ -149,7 +149,7 @@ export default function Anatomy() {
     <section
       ref={root}
       id="anatomy"
-      className="blueprint relative overflow-x-clip border-t border-white/10 bg-navy-950 pt-20 text-white sm:pt-8"
+      className="blueprint relative overflow-x-clip border-t border-white/10 bg-navy-950 pt-20 text-white sm:pt-28"
     >
       <div className="pointer-events-none absolute top-40 left-1/4 size-[640px] rounded-full bg-steel-400/20 blur-[150px]" />
 

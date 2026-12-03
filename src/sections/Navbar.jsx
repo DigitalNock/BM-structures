@@ -11,18 +11,19 @@ import {
 import Logo from "../components/Logo";
 import { NAV, COMPANY } from "../data/site";
 import { useQuote } from "../components/QuoteContext";
+import { Link, useRoute } from "../lib/router";
 
 /**
- * Section 02: sticky header.
+ * Sticky header (all pages).
  * Desktop: menu items with `children` (in NAV, data/site.js) open a dropdown
  * on hover or keyboard focus, and close on Escape or when you move away.
+ * The current page's menu item is highlighted.
  * Phones: Radix Dialog drawer; dropdown groups expand with a Radix Accordion.
  */
 export default function Navbar() {
   const { openQuote } = useQuote();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [active, setActive] = useState("");
   const [drop, setDrop] = useState(null); // which desktop dropdown is open
 
   useEffect(() => {
@@ -32,20 +33,13 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // highlight the section currently on screen
-  useEffect(() => {
-    const ids = [...new Set(NAV.map((n) => n.href.slice(1)))];
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, []);
+  // highlight the menu item of the current page
+  const { path } = useRoute();
+  const isOn = (n) =>
+    n.href === "/"
+      ? path === "/"
+      : path === n.href || path.startsWith(n.href + "/");
+  useEffect(() => setDrop(null), [path]);
 
   return (
     <header
@@ -56,19 +50,20 @@ export default function Navbar() {
 
         <nav className="hidden items-center xl:flex xl:gap-1" aria-label="Main">
           {NAV.map((n) => {
-            const on = active === n.href.slice(1);
-            const link = `relative flex items-center gap-1 px-2 py-2 font-display text-[14px] font-semibold tracking-[0.08em] whitespace-nowrap capitalize transition-colors xl:px-3 xl:text-[14px] ${on ? "text-brand-500" : "text-navy-900 hover:text-brand-500"}`;
+            const on = isOn(n);
+            const link = `relative flex items-center gap-1 px-2 py-2 font-display text-[14px] font-semibold tracking-[0.06em] whitespace-nowrap transition-colors xl:px-3.5 xl:text-[15px] ${on ? "text-brand-500" : "text-brand-700 hover:text-brand-500"}`;
+            // every item carries an underline; the current page gets the thicker one
             const bar = (
               <span
-                className={`absolute inset-x-3 -bottom-0.5 h-0.5 bg-brand-500 transition-transform duration-300 ${on ? "scale-x-100" : "scale-x-0"}`}
+                className={`absolute inset-x-2 -bottom-0.5 bg-brand-500 transition-all duration-300 xl:inset-x-3.5 ${on ? "h-[1px]" : "h-0.5"}`}
               />
             );
             if (!n.children) {
               return (
-                <a key={n.label} href={n.href} className={link}>
+                <Link key={n.label} to={n.href} className={link}>
                   {n.label}
                   {bar}
-                </a>
+                </Link>
               );
             }
             const open = drop === n.label;
@@ -84,8 +79,8 @@ export default function Navbar() {
                 }
                 onKeyDown={(e) => e.key === "Escape" && setDrop(null)}
               >
-                <a
-                  href={n.href}
+                <Link
+                  to={n.href}
                   className={link}
                   aria-haspopup="true"
                   aria-expanded={open}
@@ -95,34 +90,37 @@ export default function Navbar() {
                     className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
                   />
                   {bar}
-                </a>
+                </Link>
                 {/* dropdown panel (pt-3 keeps the hover bridge between link and panel) */}
                 <div
-                  className={`absolute top-full left-1/2 z-50 w-72 -translate-x-1/2 pt-3 transition-all duration-200 ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"}`}
+                  className={`absolute top-full left-1/2 z-50 -translate-x-1/2 pt-3 ${n.children.length > 5 ? "w-[600px]" : "w-72"} transition-all duration-200 ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"}`}
                 >
-                  <div className="relative border border-steel-200 border-t-brand-500 bg-white p-2 shadow-[0_24px_50px_-20px_rgba(31,36,43,.45)] [border-top-width:3px]">
+                  <div
+                    className={`relative grid border border-steel-200 border-t-brand-500 bg-white p-2 shadow-[0_24px_50px_-20px_rgba(31,36,43,.45)] [border-top-width:3px] ${n.children.length > 5 ? "grid-cols-2" : ""}`}
+                  >
                     {n.children.map((c, i) => (
-                      <a
+                      <Link
                         key={c.label}
-                        href={c.href}
+                        to={c.href}
                         onClick={() => setDrop(null)}
-                        className="group/item flex items-start gap-3 px-3 py-3 transition-colors hover:bg-brand-50 focus-visible:bg-brand-50 focus-visible:outline-none"
+                        className="group/item flex items-start gap-3 px-2 py-2 transition-colors hover:bg-steel-50 focus-visible:bg-steel-50 focus-visible:outline-none"
                       >
-                        <span className="mt-0.5 font-mono text-[10px] text-steel-400 group-hover/item:text-brand-500">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
                         <span className="flex-1">
-                          <span className="block font-display text-[12px] font-semibold tracking-[0.06em] text-navy-900 capitalize group-hover/item:text-brand-500">
+                          <span
+                            className={`block font-display font-semibold tracking-[0.06em] text-navy-900 capitalize group-hover/item:text-brand-500 ${n.children.length > 5 ? "text-[12px]" : "text-[12px]"}`}
+                          >
                             {c.label}
                           </span>
                           {c.text && (
-                            <span className="mt-0.5 block text-[13px] leading-snug text-steel-500">
+                            <span
+                              className={`mt-0.5 block leading-snug text-steel-500 ${n.children.length > 5 ? "font-mono text-[10px] tracking-[0.12em] capitalize" : "text-[12px]"}`}
+                            >
                               {c.text}
                             </span>
                           )}
                         </span>
                         <LuArrowRight className="mt-1 shrink-0 -translate-x-1 text-brand-500 opacity-0 transition group-hover/item:translate-x-0 group-hover/item:opacity-100" />
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -177,15 +175,15 @@ export default function Navbar() {
                       );
                       if (!n.children) {
                         return (
-                          <a
+                          <Link
                             key={n.label}
-                            href={n.href}
+                            to={n.href}
                             onClick={() => setMenu(false)}
-                            className="flex items-baseline gap-4 border-b border-white/10 py-3 font-display text-[24px] font-bold uppercase transition hover:text-brand-300"
+                            className="flex items-baseline gap-4 border-b border-white/10 py-3 font-display text-[22px] font-bold uppercase transition hover:text-brand-300"
                           >
                             {num}
                             {n.label}
-                          </a>
+                          </Link>
                         );
                       }
                       return (
@@ -195,7 +193,7 @@ export default function Navbar() {
                           className="border-b border-white/10"
                         >
                           <Accordion.Header className="m-0">
-                            <Accordion.Trigger className="group flex w-full items-baseline gap-4 py-3 text-left font-display text-[24px] text-white font-bold uppercase transition hover:text-brand-300">
+                            <Accordion.Trigger className="group flex w-full items-baseline gap-4 py-3 text-left font-display text-[22px] text-white font-bold uppercase transition hover:text-brand-300">
                               {num}
                               <span className="flex-1">{n.label}</span>
                               <LuChevronDown
@@ -207,14 +205,14 @@ export default function Navbar() {
                           <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
                             <div className="mb-3 ml-8 border-l border-brand-300/40">
                               {n.children.map((c) => (
-                                <a
+                                <Link
                                   key={c.label}
-                                  href={c.href}
+                                  to={c.href}
                                   onClick={() => setMenu(false)}
-                                  className="block py-2.5 pl-4 font-display text-[18px] font-semibold tracking-[0.06em] text-steel-200 uppercase transition hover:text-white"
+                                  className="block py-2 pl-4 font-display text-[16px] font-semibold tracking-[0.06em] text-steel-200 uppercase transition hover:text-white"
                                 >
                                   {c.label}
-                                </a>
+                                </Link>
                               ))}
                             </div>
                           </Accordion.Content>

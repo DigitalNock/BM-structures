@@ -230,12 +230,12 @@ export default function Hero() {
       <div className="pointer-events-none absolute -top-40 right-[-10%] size-[720px] rounded-full bg-steel-400/25 blur-[140px]" />
       <div className="pointer-events-none absolute bottom-0 left-0 h-40 w-full bg-gradient-to-t from-navy-950/70 to-transparent" />
 
-      <div className="container-x relative grid items-center gap-6 pt-14 pb-10 lg:min-h-[calc(100svh-116px)] lg:grid-cols-[1fr_1.15fr] lg:gap-4 lg:py-12">
+      <div className="container-x relative grid items-center gap-6 pt-14 pb-10 lg:min-h-[calc(109svh-116px)] lg:grid-cols-[1fr_1.15fr] lg:gap-4 lg:py-12">
         <div className="hero-copy relative z-10">
           <div className="hero-eyebrow eyebrow text-brand-300">
             <span className="h-px w-10 bg-brand-300/60" /> {HERO.eyebrow}
           </div>
-          <h1 className="hero-title mt-6 text-[46px] leading-[0.95] font-extrabold text-white uppercase sm:text-6xl xl:text-[52px]">
+          <h1 className="hero-title mt-6 text-[46px] leading-[0.95] font-extrabold text-white uppercase sm:text-6xl xl:text-[50px]">
             <SplitWords text={HERO.titleA} className="block" />
             <SplitWords
               text={HERO.titleB}
@@ -277,7 +277,7 @@ export default function Hero() {
               </div>
               <div
                 key={current}
-                className="mt-1 flex animate-fade-up items-center justify-end gap-2 font-display text-xl font-bold tracking-wide text-white uppercase sm:text-l"
+                className="mt-1 flex animate-fade-up items-center justify-end gap-2 font-display text-xl font-bold tracking-wide text-white uppercase sm:text-2xl"
               >
                 <LuVideo className="text-brand-300" /> {VIEWS[current].label}
               </div>

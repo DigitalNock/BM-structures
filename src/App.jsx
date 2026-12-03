@@ -1,60 +1,68 @@
 import React from "react";
 import { QuoteProvider } from "./components/QuoteContext";
+import { RouterProvider, useRoute } from "./lib/router";
 import WhatsAppButton from "./components/WhatsAppButton";
 import Preloader from "./components/Preloader";
 import Cursor from "./components/Cursor";
 import ScrollProgress from "./components/ScrollProgress";
 import MobileActionBar from "./components/MobileActionBar";
-
 import TopBar from "./sections/TopBar";
 import Navbar from "./sections/Navbar";
-import Hero from "./sections/Hero";
-import Stats from "./sections/Stats";
-import About from "./sections/About";
-import Rise from "./sections/Rise";
-import Services from "./sections/Services";
-import Solutions from "./sections/Solutions";
-import Estimator from "./sections/Estimator";
-import Anatomy from "./sections/Anatomy";
-import Process from "./sections/Process";
-import Comparison from "./sections/Comparison";
-import Industries from "./sections/Industries";
-import Projects from "./sections/Projects";
-import PromiseBand from "./sections/Promise";
-import Faq from "./sections/Faq";
 import Footer from "./sections/Footer";
 
-/**
- * Page flow. To move, hide or swap a section, just edit this list.
- */
-export default function App() {
+import Home from "./pages/Home";
+import CompanyProfile from "./pages/CompanyProfile";
+import Certificates from "./pages/Certificates";
+import ServicesIndex from "./pages/ServicesIndex";
+import ServiceDetail from "./pages/ServiceDetail";
+import ProjectsPage from "./pages/ProjectsPage";
+import Gallery from "./pages/Gallery";
+import Clientele from "./pages/Clientele";
+import ContactPage from "./pages/ContactPage";
+import NotFound from "./pages/NotFound";
+
+/** Address → page. Add new pages here. */
+function Page() {
+  const { path } = useRoute();
+  if (path === "/") return <Home />;
+  if (path === "/about" || path === "/about/company-profile") return <CompanyProfile />;
+  if (path === "/about/certificates") return <Certificates />;
+  if (path === "/services") return <ServicesIndex />;
+  if (path.startsWith("/services/")) return <ServiceDetail key={path} slug={path.split("/")[2]} />;
+  if (path === "/projects") return <ProjectsPage key="all" filter="all" />;
+  if (path === "/projects/completed") return <ProjectsPage key="completed" filter="completed" />;
+  if (path === "/projects/ongoing") return <ProjectsPage key="ongoing" filter="ongoing" />;
+  if (path === "/gallery") return <Gallery />;
+  if (path === "/clientele") return <Clientele />;
+  if (path === "/contact") return <ContactPage />;
+  return <NotFound />;
+}
+
+function Shell() {
+  const { path } = useRoute();
   return (
-    <QuoteProvider>
+    <>
       <Preloader />
       <ScrollProgress />
       <TopBar />
       <Navbar />
-      <main>
-        <Hero />
-        <Stats />
-        <About />
-        <Rise />
-        <Services />
-        <PromiseBand />
-        <Solutions />
-        <Estimator />
-        <Process />
-        <Anatomy />
-
-        <Projects />
-        <Industries />
-
-        <Faq />
+      <main key={path}>
+        <Page />
       </main>
       <Footer />
       <WhatsAppButton />
       <MobileActionBar />
       <Cursor />
-    </QuoteProvider>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <QuoteProvider>
+        <Shell />
+      </QuoteProvider>
+    </RouterProvider>
   );
 }

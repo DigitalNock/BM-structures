@@ -144,7 +144,7 @@ export default function Industries() {
                     <I size={19} strokeWidth={1.6} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-display text-xl leading-tight font-bold tracking-wide text-white uppercase [overflow-wrap:anywhere] sm:text-sm">
+                    <span className="block font-display text-base leading-tight font-bold tracking-wide text-white capitalize [overflow-wrap:anywhere] lg:text-lg xl:text-base">
                       {x.t}
                     </span>
                     <span className="block max-h-0 overflow-hidden font-mono text-[10px] tracking-[0.14em] text-brand-100 uppercase opacity-0 transition-all duration-300 group-hover:max-h-6 group-hover:opacity-100">

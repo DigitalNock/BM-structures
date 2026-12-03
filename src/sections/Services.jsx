@@ -119,7 +119,7 @@ export default function Services() {
     <section
       ref={root}
       id="services"
-      className="relative overflow-x-clip bg-white pt-20 pb-20 text-navy-900 sm:pt-8 lg:pb-0"
+      className="relative overflow-x-clip bg-white pt-20 pb-20 text-navy-900 sm:pt-28 lg:pb-0"
     >
       <div className="container-x relative">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -178,7 +178,7 @@ export default function Services() {
                             {pad(i + 1)}
                           </span>
                           <span
-                            className={`flex-1 font-display text-[15px] leading-tight font-semibold tracking-wide uppercase transition-colors xl:text-xl ${on ? "text-navy-900" : "text-steel-400 group-hover:text-navy-900"}`}
+                            className={`flex-1 font-display text-[12px] leading-tight font-semibold tracking-wide capitalize transition-colors xl:text-xl ${on ? "text-navy-900" : "text-steel-400 group-hover:text-navy-900"}`}
                           >
                             {x.title}
                           </span>
@@ -217,7 +217,7 @@ export default function Services() {
                 key={s.key}
                 className="sv-caption absolute inset-x-0 bottom-0 p-8 text-white"
               >
-                <h3 className="font-display text-3xl leading-tight font-bold text-white uppercase">
+                <h3 className="font-display text-3xl leading-tight font-bold text-white capitalize sm:text-xl">
                   {s.title}
                 </h3>
                 <p className="mt-3 max-w-lg text-[16px] leading-relaxed text-steel-200">

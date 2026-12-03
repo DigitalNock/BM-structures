@@ -1,3 +1,4 @@
+import { SERVICE_PAGES } from "./pages";
 /* ==================================================================
    ALL WEBSITE TEXT LIVES HERE
    Change a word, number or phone here and every section updates.
@@ -9,6 +10,7 @@ export const COMPANY = {
   name: "B M Structural Engineering Solutions",
   short: "BMSES",
   motto: ["Experience", "Dedication", "Excellence"],
+  slogan: "Shaping the future of steel.",
   tagline: "Turnkey pre-engineered buildings, structural steel, roofing and solar structures, designed, fabricated and installed by one team.",
   phone: "+91 99001 62497",
   phoneHref: "tel:+919900162497",
@@ -30,38 +32,34 @@ export const COMPANY = {
 /* Header menu. Items with `children` open a dropdown.
    TODO: point each sub-link at its own page or section once it exists
    (for now they scroll to the nearest section on this page). */
+/* Header menu (same items, same order in the footer "Quick links").
+   Services children are built from SERVICE_PAGES in data/pages.js. */
 export const NAV = [
-  { label: "Home", href: "#" },
+  { label: "Home", href: "/" },
   {
     label: "About Us",
-    href: "#",
+    href: "/about",
     children: [
-      { label: "Company Profile", href: "#" },
-      { label: "Certificates", href: "#" },
+      { label: "Company Profile", href: "/about/company-profile" },
+      { label: "Certificates", href: "/about/certificates" },
     ],
   },
   {
     label: "Services",
-    href: "#",
-    children: [
-      { label: "Architecture", href: "#" },
-      { label: "Construction", href: "#" },
-      { label: "Interiors", href: "#" },
-    ],
-  }, { label: "Gallery", href: "#" },
-
+    href: "/services",
+    children: SERVICE_PAGES.map((x) => ({ label: x.title, href: `/services/${x.slug}` })),
+  },
+  { label: "Gallery", href: "/gallery" },
   {
     label: "Projects",
-    href: "#",
+    href: "/projects",
     children: [
-      { label: "Completed Projects", href: "#" },
-      { label: "Ongoing Projects", href: "#" },
+      { label: "Completed Projects", href: "/projects/completed" },
+      { label: "Ongoing Projects", href: "/projects/ongoing" },
     ],
   },
-
-
-  { label: "Clientele", href: "#" },
-  { label: "Contact", href: "#" },
+  { label: "Clientele", href: "/clientele" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /* Turnkey services (from the company's own service list).
@@ -105,7 +103,7 @@ export const SERVICES = [
 ];
 
 /* design codes shown in the top bar and quality strip */
-export const STANDARDS = ["DigitalnockIndia Pvt Ltd"]; // TODO confirm
+export const STANDARDS = ["IS 800:2007", "IS 875", "MBMA", "AISC 360"]; // TODO confirm
 
 export const HERO = {
   eyebrow: "Pre-Engineered Steel Buildings",
@@ -122,23 +120,23 @@ export const HERO = {
 
 /* TODO: replace with the client's real figures */
 export const STATS = [
-  { value: 150, suffix: "+", label: "Buildings delivered" },
-  { value: 25, suffix: "L+", label: "Sq ft under roof" },
-  { value: 12000, suffix: " MT", label: "Steel fabricated" },
-  { value: 90, suffix: " m", label: "Clear span capability" },
+  { value: 15, suffix: "+", label: "Years of experience" },
+  { value: 30, suffix: "+", label: "Major clients" },
+  { value: 50000, suffix: "", label: "Sq ft roofed in one job (Geltec)" },
+  { value: 180, suffix: " ft", label: "Maha Pyramid, 180 × 180 ft" },
 ];
 
 export const ABOUT = {
-  title: "One Engineering Team\nFrom Drawing Board To Final Bolt.",
+  title: "Shaping the future of steel.",
   text: [
-    "B M Structural Engineering Solutions (BMSES) is a Bengaluru company delivering turnkey steel projects: pre-engineered buildings, structural fabrication with civil construction, MS Trusses , Girders & Tubular Structures, roofing sheets and solar structures.",
-    "Led by M.N Balamurugan (BE Civil, MBA), we design, fabricate and install every job with our own team, guided by three words: Experience, Dedication, Excellence.",
+    "With more than 15 years of rich experience in structural fabrication, design and building erection across Bangalore and other parts of India, B M Structural Engineering Solutions (BMSES) builds special structures and all kinds of roofing solutions for industrial, residential and commercial clients.",
+    "Our qualified engineers, designers, quality controllers and R&D team stay in close touch with every client to deliver exactly what is needed, within budget. Led by M.N Balamurugan (BE Civil, MBA), we are an Accredited Structural Consultant for Fabrication and Roofing Sheet for Aditya Birla Hindalco Industries Limited.",
   ],
   points: [
-    "Turnkey PEB & industrial buildings",
-    "Structural fabrication & civil construction",
-    "MS Trusses, Girders & Tubular Structures",
-    "Roofing sheets & solar structures",
+    "Pre-fabricated structures & warehouses",
+    "Pyramids, polycarbonate domes, atriums & skylights",
+    "Hangars & industrial sheds",
+    "All kinds of roofing solutions",
   ],
 };
 
@@ -279,6 +277,16 @@ export const INDUSTRIES = [
    img = card photo, full = large photo in the detail popup.
    TODO: add client name / location / size for each project if available. */
 export const PROJECTS = [
+  { cat: "Pyramids & Domes", title: "Pyramid Structure Interior", img: "/projects/pyramid-interior-sm.webp", full: "/projects/pyramid-interior.webp", text: "Meditation pyramid interior with Hindalco Everlast aluminium roofing and acoustic panel work.", scope: ["Structural fabrication", "Aluminium roofing", "Acoustic panels"] },
+  { cat: "Pyramids & Domes", title: "Meditation Pyramid", img: "/projects/pyramid-statue-sm.webp", full: "/projects/pyramid-statue.webp", text: "Large pyramid structure with aluminium roofing, built for a pyramid spiritual trust.", scope: ["Steel structure", "Roofing sheets", "Painting"] },
+  { cat: "Pyramids & Domes", title: "White Pyramid Structure", img: "/projects/pyramid-white-sm.webp", full: "/projects/pyramid-white.webp", text: "Pyramid building in steel with full roof cladding and entrance portals.", scope: ["Pyramid structure", "Roof cladding", "Flashings"] },
+  { cat: "Pyramids & Domes", title: "Green Pyramid Centre", img: "/projects/pyramid-green-sm.webp", full: "/projects/pyramid-green.webp", text: "Pyramid meditation centre with colour-coated roofing and an entrance canopy.", scope: ["Steel structure", "Colour-coated sheets", "Canopy"] },
+  { cat: "PEB & Industrial", title: "Factory Frames with EOT Crane", img: "/projects/factory-frames-sm.webp", full: "/projects/factory-frames.webp", text: "Tall factory building frames with roof trusses and an overhead crane.", scope: ["Columns & trusses", "Crane girder", "Erection"] },
+  { cat: "PEB & Industrial", title: "Large Warehouse Interior", img: "/projects/warehouse-interior-sm.webp", full: "/projects/warehouse-interior.webp", text: "Wide warehouse with steel columns, roof sheeting and natural light panels.", scope: ["Steel structure", "Roof sheeting", "Skylights"] },
+  { cat: "Roofing", title: "Metal Roof with Turbo Ventilators", img: "/projects/roof-ventilators-sm.webp", full: "/projects/roof-ventilators.webp", text: "Large metal roof with ridge ventilation and turbo ventilators.", scope: ["Roof sheets", "Ventilators", "Accessories"] },
+  { cat: "Steel Structures", title: "Curved Roof Shed", img: "/projects/curved-roof-shed-sm.webp", full: "/projects/curved-roof-shed.webp", text: "Curved steel roof shed on tubular columns.", scope: ["Curved rafters", "Roof sheeting", "Erection"] },
+  { cat: "PEB & Industrial", title: "Factory Roof Structure", img: "/projects/factory-roof-interior-sm.webp", full: "/projects/factory-roof-interior.webp", text: "Long factory bay with steel roof framing over RCC columns.", scope: ["Roof steel", "Purlins", "Roof sheeting"] },
+  { cat: "Steel Structures", title: "Industrial Building Cladding", img: "/projects/cladding-building-sm.webp", full: "/projects/cladding-building.webp", text: "Multi-storey industrial building with steel trusses and wall cladding.", scope: ["Trusses", "Wall cladding", "Glazing frames"] },
   { cat: "PEB & Industrial", title: "Industrial Shed with EOT Crane", img: "/projects/crane-plant-sm.webp", full: "/projects/crane-plant.webp", text: "Long-span portal frames with crane runway and overhead travelling crane.", scope: ["Primary & secondary steel", "Crane runway beams", "Roof sheeting"] },
   { cat: "PEB & Industrial", title: "Warehouse Frame Erection", img: "/projects/warehouse-frames-sm.webp", full: "/projects/warehouse-frames.webp", text: "Multi-bay warehouse frames erected and aligned, ready for purlins and sheeting.", scope: ["Portal frames", "Bracing", "Erection"] },
   { cat: "Steel Structures", title: "Arched Truss Hangar", img: "/projects/arched-hangar-sm.webp", full: "/projects/arched-hangar.webp", text: "Clear-span arched roof truss structure with full-width opening.", scope: ["Arched MS trusses", "Roof sheeting", "Erection"] },
@@ -287,7 +295,7 @@ export const PROJECTS = [
   { cat: "PEB & Industrial", title: "Warehouse, Ready for Handover", img: "/projects/warehouse-complete-sm.webp", full: "/projects/warehouse-complete.webp", text: "Finished warehouse interior with sheeted roof, skylights and clear floor.", scope: ["Turnkey PEB", "Roof & wall sheeting", "Finishing"] },
   { cat: "Steel Structures", title: "Conveyor Gallery & Trestles", img: "/projects/conveyor-gallery-sm.webp", full: "/projects/conveyor-gallery.webp", text: "Elevated steel conveyor gallery on tubular trestles for an industrial plant.", scope: ["MS tubular gallery", "Trestles", "Painting"] },
   { cat: "Steel Structures", title: "Heavy Structural Steel Plant", img: "/projects/plant-structure-sm.webp", full: "/projects/plant-structure.webp", text: "Multi-level structural steel framework for plant equipment.", scope: ["Heavy fabrication", "Multi-level frames", "Erection"] },
-  { cat: "Roofing", title: "Pyramid Roof Structure", img: "/projects/pyramid-sm.webp", full: "/projects/pyramid.webp", text: "Landmark pyramid-shaped steel structure with full roof cladding.", scope: ["Special steel structure", "Roof cladding", "Flashings"] },
+  { cat: "Pyramids & Domes", title: "Pyramid Roof Structure", img: "/projects/pyramid-sm.webp", full: "/projects/pyramid.webp", text: "Landmark pyramid-shaped steel structure with full roof cladding.", scope: ["Special steel structure", "Roof cladding", "Flashings"] },
   { cat: "Roofing", title: "Roof Sheeting & Ventilators", img: "/projects/roof-sheeting-sm.webp", full: "/projects/roof-sheeting.webp", text: "Metal roof sheeting with turbo ventilators across a large industrial roof.", scope: ["Roof sheets", "Turbo ventilators", "Accessories"] },
   { cat: "Solar", title: "Rooftop Solar Structure", img: "/projects/rooftop-solar-sm.webp", full: "/projects/rooftop-solar.webp", text: "Solar module mounting structure fabricated and installed on a building roof.", scope: ["Module structure", "Fabrication", "Installation"] },
   { cat: "Solar", title: "Ground-Mount Solar Structure", img: "/projects/ground-solar-sm.webp", full: "/projects/ground-solar.webp", text: "Elevated ground-mount solar structure on site-built foundations.", scope: ["Ground-mount frames", "Foundations", "Installation"] },

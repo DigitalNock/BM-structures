@@ -87,7 +87,7 @@ export default function Process() {
   return (
     <section id="process" ref={section} className="relative bg-steel-50">
       <div className="lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:overflow-hidden">
-        <div className="container-x pt-20 sm:pt-8 lg:pt-0">
+        <div className="container-x pt-20 sm:pt-28 lg:pt-0">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
               index="06"
@@ -132,7 +132,7 @@ export default function Process() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="pc-in pr-12 font-display text-2xl leading-tight font-bold uppercase lg:pr-0 lg:text-[20px]">
+                    <h3 className="pc-in pr-12 font-display text-lg leading-tight font-bold capitalize lg:pr-0 lg:text-[12px]">
                       {s.t}
                     </h3>
                     <p className="pc-in mt-3 max-w-[30ch] text-[15px] leading-relaxed text-steel-500">

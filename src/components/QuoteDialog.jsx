@@ -3,18 +3,20 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { LuX, LuCircleCheck, LuSend } from "react-icons/lu";
 import { COMPANY, QUOTE_TYPES } from "../data/site";
+import { sendEnquiry, SPAM_TRAP_PROPS } from "../lib/sendEnquiry";
 
 const field =
   "w-full border border-steel-200 bg-white px-3.5 py-3 text-[15px] text-navy-900 placeholder:text-steel-400 outline-none transition focus:border-brand-500 focus:ring-3 focus:ring-brand-500/15";
 
 /**
  * "Get a Quote" popup (Radix Dialog). Opened from anywhere via useQuote().
- * DEMO: the form shows a success message only. Connect it to your mail
- * script (e.g. /api/enquiry.php) inside handleSubmit when going live.
+ * Sends the enquiry by email through /api/contact (api/contact.js).
  */
 export default function QuoteDialog({ open, onOpenChange, prefill = {} }) {
   const [type, setType] = useState(prefill.type || "");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (open) {
@@ -23,10 +25,14 @@ export default function QuoteDialog({ open, onOpenChange, prefill = {} }) {
     }
   }, [open, prefill]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO: send FormData(e.currentTarget) + type to your mail endpoint
-    setSent(true);
+    setSending(true);
+    setError("");
+    const res = await sendEnquiry(e.currentTarget, { type, source: "Quote popup" });
+    setSending(false);
+    if (res.ok) setSent(true);
+    else setError(res.error);
   };
 
   return (
@@ -84,6 +90,7 @@ export default function QuoteDialog({ open, onOpenChange, prefill = {} }) {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+<input {...SPAM_TRAP_PROPS} />
                   <div className="md:hidden">
                     <div className="eyebrow">Free consultation</div>
                     <h3 className="mt-2 text-3xl font-bold uppercase">Get a quote</h3>
@@ -118,11 +125,14 @@ export default function QuoteDialog({ open, onOpenChange, prefill = {} }) {
                   </div>
                   <textarea name="message" rows={4} defaultValue={prefill.details ? `Estimator inputs: ${prefill.details}\n` : ""} placeholder="Tell us about your project" className={field} />
 
-                  <button type="submit" className="group inline-flex w-full items-center justify-center gap-2.5 bg-brand-500 px-6 py-4 font-display text-[15px] font-semibold tracking-[0.1em] text-white uppercase transition hover:bg-brand-600">
-                    Send enquiry <LuSend className="transition group-hover:translate-x-1" />
+                  <button type="submit"
+ disabled={sending}
+ className="disabled:cursor-wait disabled:opacity-70 group inline-flex w-full items-center justify-center gap-2.5 bg-brand-500 px-6 py-4 font-display text-[15px] font-semibold tracking-[0.1em] text-white uppercase transition hover:bg-brand-600">
+                    {sending ? "Sending…" : "Send enquiry"} <LuSend className="transition group-hover:translate-x-1" />
                   </button>
                   <p className="text-center text-[12px] text-steel-400">By submitting you agree to be contacted about your enquiry.</p>
-                </form>
+                {error && <p role="alert" className="text-center text-[14px] text-red-600">{error}</p>}
+</form>
               )}
             </div>
           </div>
