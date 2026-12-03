@@ -13,7 +13,7 @@ export const COMPANY = {
   phone: "+91 99001 62497",
   phoneHref: "tel:+919900162497",
   whatsapp: "919900162497",
-  email: "bm@bmstructural.in",
+  email: "balamurugan@bmstructural.in",
   website: "www.bmstructural.in",
   websiteHref: "https://www.bmstructural.in",
   hours: "Mon – Sat · 9:30 AM – 6:30 PM", // TODO confirm working hours
@@ -129,15 +129,15 @@ export const STATS = [
 ];
 
 export const ABOUT = {
-  title: "One engineering team, from drawing board to final bolt.",
+  title: "One Engineering Team\nFrom Drawing Board To Final Bolt.",
   text: [
-    "B M Structural Engineering Solutions (BMSES) is a Bengaluru company delivering turnkey steel projects: pre-engineered buildings, structural fabrication with civil construction, MS truss, girder and tubular structures, roofing sheets and solar structures.",
+    "B M Structural Engineering Solutions (BMSES) is a Bengaluru company delivering turnkey steel projects: pre-engineered buildings, structural fabrication with civil construction, MS Trusses , Girders & Tubular Structures, roofing sheets and solar structures.",
     "Led by M.N Balamurugan (BE Civil, MBA), we design, fabricate and install every job with our own team, guided by three words: Experience, Dedication, Excellence.",
   ],
   points: [
     "Turnkey PEB & industrial buildings",
     "Structural fabrication & civil construction",
-    "MS truss, girder & tubular structures",
+    "MS Trusses, Girders & Tubular Structures",
     "Roofing sheets & solar structures",
   ],
 };

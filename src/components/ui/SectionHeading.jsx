@@ -70,9 +70,15 @@ export default function SectionHeading({
         />
       </div>
       <h2
-        className={`mt-4 text-4xl leading-[1.02] font-bold uppercase sm:text-5xl lg:text-[20px] ${dark ? "text-white" : ""}`}
+        className={`mt-4 text-4xl leading-[1.32] font-bold capitalize sm:text-5xl lg:text-[22px] section-title ${dark ? "text-white" : ""}`}
       >
-        <SplitWords text={title} />
+        {title.split("\n").map((line, index) => (
+          <React.Fragment key={index}>
+            {index > 0 && <br />}
+            <SplitWords text={line} />
+          </React.Fragment>
+        ))}
+
         {accent && (
           <>
             {" "}

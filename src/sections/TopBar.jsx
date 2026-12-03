@@ -14,10 +14,7 @@ export default function TopBar() {
   return (
     <div className="hidden bg-navy-950 text-[13px] text-steel-300 lg:block">
       <div className="container-x flex h-10 items-center justify-between gap-6">
-        <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase">
-          <span className="flex items-center gap-2">
-            <LuClock className="text-brand-300" /> {COMPANY.hours}
-          </span>
+        <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] lowercase">
           <a
             href={`mailto:${COMPANY.email}`}
             className="flex items-center gap-2 hover:text-white"

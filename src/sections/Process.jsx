@@ -87,7 +87,7 @@ export default function Process() {
   return (
     <section id="process" ref={section} className="relative bg-steel-50">
       <div className="lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:overflow-hidden">
-        <div className="container-x pt-20 sm:pt-28 lg:pt-0">
+        <div className="container-x pt-20 sm:pt-8 lg:pt-0">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
               index="06"

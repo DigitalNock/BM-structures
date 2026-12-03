@@ -263,3 +263,7 @@
     display: none !important;
   }
 }
+
+.section-title {
+  white-space: pre-line;
+}

@@ -15,6 +15,7 @@ import {
  * 3D building and moves the camera (top view, low angle, orbit, pan…).
  * Stage text, camera positions and facts live in RISE in data/site.js.
  * Uses CSS sticky (no GSAP pin), so it never shifts the layout.
+ * Phones (below 640px): only the 3D build shows; all text and counters are hidden.
  */
 const TOTAL_DAYS = 60; // TODO: typical programme for the sample building
 const TOTAL_STEEL = 240; // MT, sample building
@@ -29,7 +30,7 @@ export default function Rise() {
     radiusMobile: first.radius * 1.3,
     targetX: 0,
     fov: 30,
-    fovMobile: 44,
+    fovMobile: 62, // wider lens on phones so the whole building stays in view
     offsetX: -0.06,
   });
   const [idx, setIdx] = useState(0);
@@ -133,19 +134,19 @@ export default function Rise() {
           modelOptions={{ roofCover: 1, wallCover: 1, bothWalls: true }}
         />
         {/* soft shade behind the text and the stage list */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-navy-950/85 via-navy-950/30 to-transparent sm:w-[55%]" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[55%] bg-gradient-to-r from-navy-950/85 via-navy-950/30 to-transparent sm:block" />
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[30%] bg-gradient-to-l from-navy-950/80 to-transparent lg:block" />
 
-        {/* top label */}
-        <div className="container-x pointer-events-none relative pt-24 sm:pt-28">
+        {/* top label (hidden on phones) */}
+        <div className="container-x pointer-events-none relative hidden pt-28 sm:block">
           <div className="eyebrow text-brand-300">
             <span className="text-white/50">PEB in motion /</span> Watch it rise
             <span className="h-px w-10 bg-brand-300/50" />
           </div>
         </div>
 
-        {/* stage copy */}
-        <div className="container-x pointer-events-none absolute inset-x-0 bottom-36 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2">
+        {/* stage copy (hidden on phones: only the 3D build shows there) */}
+        <div className="container-x pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 sm:block">
           <div
             key={idx}
             className="rise-chapter max-w-lg bg-navy-950/70 p-5 backdrop-blur-sm sm:bg-transparent sm:p-0 sm:backdrop-blur-none"
@@ -200,8 +201,8 @@ export default function Rise() {
           </div>
         </div>
 
-        {/* phones: small stage dots */}
-        <div className="pointer-events-none absolute top-24 right-5 flex gap-1 sm:top-28 lg:hidden">
+        {/* tablets: small stage dots */}
+        <div className="pointer-events-none absolute top-28 right-5 hidden gap-1 sm:flex lg:hidden">
           {RISE.map((s, i) => (
             <span
               key={s.t}
@@ -210,8 +211,8 @@ export default function Rise() {
           ))}
         </div>
 
-        {/* live counters */}
-        <div className="pointer-events-none absolute right-0 bottom-14 left-0 border-t border-white/10 bg-navy-950/60 backdrop-blur-sm md:bottom-0">
+        {/* live counters (hidden on phones) */}
+        <div className="pointer-events-none absolute right-0 bottom-14 left-0 hidden border-t border-white/10 bg-navy-950/60 backdrop-blur-sm sm:block md:bottom-0">
           <div className="container-x flex items-center justify-between gap-4 py-4 font-mono text-[11px] tracking-[0.14em] text-steel-400 uppercase">
             <span className="flex items-center gap-2">
               <LuScroll className="text-brand-300" />{" "}

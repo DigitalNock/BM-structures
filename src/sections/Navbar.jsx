@@ -57,7 +57,7 @@ export default function Navbar() {
         <nav className="hidden items-center xl:flex xl:gap-1" aria-label="Main">
           {NAV.map((n) => {
             const on = active === n.href.slice(1);
-            const link = `relative flex items-center gap-1 px-2 py-2 font-display text-[14px] font-semibold tracking-[0.08em] whitespace-nowrap uppercase transition-colors xl:px-3 xl:text-[14px] ${on ? "text-brand-500" : "text-navy-900 hover:text-brand-500"}`;
+            const link = `relative flex items-center gap-1 px-2 py-2 font-display text-[14px] font-semibold tracking-[0.08em] whitespace-nowrap capitalize transition-colors xl:px-3 xl:text-[14px] ${on ? "text-brand-500" : "text-navy-900 hover:text-brand-500"}`;
             const bar = (
               <span
                 className={`absolute inset-x-3 -bottom-0.5 h-0.5 bg-brand-500 transition-transform duration-300 ${on ? "scale-x-100" : "scale-x-0"}`}
@@ -112,7 +112,7 @@ export default function Navbar() {
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="flex-1">
-                          <span className="block font-display text-[12px] font-semibold tracking-[0.06em] text-navy-900 uppercase group-hover/item:text-brand-500">
+                          <span className="block font-display text-[12px] font-semibold tracking-[0.06em] text-navy-900 capitalize group-hover/item:text-brand-500">
                             {c.label}
                           </span>
                           {c.text && (

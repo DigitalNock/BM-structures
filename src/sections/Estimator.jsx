@@ -118,7 +118,6 @@ export default function Estimator() {
           title="Size your building"
           accent="in seconds."
           dark
-          text="Move the sliders to see an indicative steel tonnage, frame type and lead time. Our engineers will refine it into a full design."
         />
 
         <div className="mt-14 grid gap-px bg-white/10 lg:grid-cols-[0.9fr_1.3fr]">
