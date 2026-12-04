@@ -30,7 +30,7 @@ export default function CompanyProfile() {
         title="Company"
         accent="profile."
         text={`${COMPANY.slogan} More than 15 years of structural fabrication, design and erection across Bangalore and India.`}
-        crumbs={[["About Us", "/about/company-profile"], ["Company Profile"]]}
+        crumbs={[["About Us"]]}
         image="/projects/warehouse-complete.webp"
       />
 

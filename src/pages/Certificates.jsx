@@ -27,7 +27,7 @@ export default function Certificates() {
         title="Certificates &"
         accent="appreciation."
         text="Authorisations and letters from the clients we have built for. Click any document to read it full size."
-        crumbs={[["About Us", "/about/company-profile"], ["Certificates"]]}
+        crumbs={[["About Us"]]}
         image="/projects/pyramid-white.webp"
       />
 
