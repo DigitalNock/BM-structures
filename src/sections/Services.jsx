@@ -178,7 +178,7 @@ export default function Services() {
                             {pad(i + 1)}
                           </span>
                           <span
-                            className={`flex-1 font-display text-[12px] leading-tight font-semibold tracking-wide capitalize transition-colors xl:text-xl ${on ? "text-navy-900" : "text-steel-400 group-hover:text-navy-900"}`}
+                            className={`flex-1 font-display text-[12px] leading-tight font-semibold tracking-wide capitalize transition-colors xl:text-lg ${on ? "text-navy-900" : "text-steel-400 group-hover:text-navy-900"}`}
                           >
                             {x.title}
                           </span>

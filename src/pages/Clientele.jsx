@@ -165,58 +165,6 @@ export default function Clientele() {
         </div>
       </section>
 
-      {/* numbers */}
-      <section className="border-y border-steel-200 bg-steel-50 py-14">
-        <div className="container-x grid grid-cols-2 gap-8 lg:grid-cols-4">
-          {STATS.map((s, i) => (
-            <Reveal key={s.label} delay={i * 80} className="text-center">
-              <div className="font-display text-4xl font-bold text-navy-900 sm:text-5xl">
-                {s.value.toLocaleString("en-IN")}
-                <span className="text-brand-500">{s.suffix}</span>
-              </div>
-              <div className="mt-2 font-mono text-[11px] tracking-[0.14em] text-steel-500 uppercase">
-                {s.label}
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* industries */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="container-x">
-          <SectionHeading
-            index="04"
-            eyebrow="Industries served"
-            title="Built for"
-            accent="every sector."
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {INDUSTRIES.map((x, i) => (
-              <Reveal
-                key={x.t}
-                delay={(i % 4) * 70}
-                className="group relative aspect-[4/5] overflow-hidden bg-navy-900"
-              >
-                <img
-                  src={IND_IMG[x.t]}
-                  alt={x.t}
-                  loading="lazy"
-                  className="size-full object-cover opacity-80 transition duration-700 group-hover:scale-110 group-hover:opacity-100"
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent" />
-                <span className="absolute top-4 left-4 font-mono text-[11px] text-white/70">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="absolute inset-x-0 bottom-0 p-5 text-xl leading-tight font-bold text-white uppercase">
-                  {x.t}
-                </h3>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <CtaBand title="Join our list of regular clients" />
     </>
   );

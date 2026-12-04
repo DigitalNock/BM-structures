@@ -26,7 +26,10 @@ export default function Faq() {
     e.preventDefault();
     setSending(true);
     setError("");
-    const res = await sendEnquiry(e.currentTarget, { type, source: "Home page FAQ form" });
+    const res = await sendEnquiry(e.currentTarget, {
+      type,
+      source: "Home page FAQ form",
+    });
     setSending(false);
     if (res.ok) setSent(true);
     else setError(res.error);
@@ -52,19 +55,27 @@ export default function Faq() {
             eyebrow="FAQ"
             title="Questions,"
             accent="answered."
-            text="Straight answers to what clients ask us most. Can't find yours? Our engineers are a call away."
           />
 
           <Reveal delay={80} className="mt-10">
-            <Accordion.Root type="single" collapsible defaultValue="q0" className="border-t border-steel-200">
+            <Accordion.Root
+              type="single"
+              collapsible
+              defaultValue="q0"
+              className="border-t border-steel-200"
+            >
               {FAQS.map((f, i) => (
-                <Accordion.Item key={f.q} value={`q${i}`} className="border-b border-steel-200">
+                <Accordion.Item
+                  key={f.q}
+                  value={`q${i}`}
+                  className="border-b border-steel-200"
+                >
                   <Accordion.Header>
                     <Accordion.Trigger className="group flex w-full items-center gap-5 py-6 text-left">
                       <span className="font-mono text-[12px] text-steel-400 group-data-[state=open]:text-brand-500">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="flex-1 font-display text-xl font-bold tracking-wide text-navy-900 uppercase sm:text-2xl">
+                      <span className="flex-1 font-display text-xl font-bold tracking-wide text-navy-900 uppercase sm:text-lg">
                         {f.q}
                       </span>
                       <span className="grid size-9 shrink-0 place-items-center border border-steel-300 text-navy-900 transition group-data-[state=open]:border-brand-500 group-data-[state=open]:bg-brand-500 group-data-[state=open]:text-white">
@@ -73,27 +84,21 @@ export default function Faq() {
                     </Accordion.Trigger>
                   </Accordion.Header>
                   <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
-                    <p className="pr-12 pb-6 pl-10 text-[16px] leading-relaxed text-steel-500">{f.a}</p>
+                    <p className="pr-12 pb-6 pl-10 text-[16px] leading-relaxed text-steel-500">
+                      {f.a}
+                    </p>
                   </Accordion.Content>
                 </Accordion.Item>
               ))}
             </Accordion.Root>
           </Reveal>
-
-          {/* call card */}
-          <Reveal delay={100} className="mt-8 border border-steel-200 bg-white p-6">
-            <div className="font-mono text-[11px] tracking-[0.14em] text-steel-400 uppercase">Speak to an engineer</div>
-            <a
-              href={COMPANY.phoneHref}
-              className="mt-2 flex items-center gap-3 font-display text-2xl font-bold whitespace-nowrap text-navy-900 hover:text-brand-500"
-            >
-              <LuPhone className="text-brand-500" /> {COMPANY.phone}
-            </a>
-          </Reveal>
         </div>
 
         {/* Right: project enquiry form (stays in view while scrolling the FAQs) */}
-        <div id="contact" className="scroll-mt-28 lg:sticky lg:top-28 lg:self-start">
+        <div
+          id="contact"
+          className="scroll-mt-28 lg:sticky lg:top-28 lg:self-start"
+        >
           <Reveal
             delay={120}
             className="blueprint relative overflow-hidden border border-white/10 bg-navy-900 p-6 text-white sm:p-10"
@@ -103,9 +108,12 @@ export default function Faq() {
               {sent ? (
                 <div className="flex min-h-[460px] flex-col items-center justify-center text-center">
                   <LuCircleCheck className="size-14 text-brand-300" />
-                  <h3 className="mt-5 text-4xl font-bold text-white uppercase">Enquiry received</h3>
+                  <h3 className="mt-5 text-4xl font-bold text-white uppercase">
+                    Enquiry received
+                  </h3>
                   <p className="mt-2 max-w-sm text-steel-300">
-                    Thank you. Our engineering team will contact you within one working day.
+                    Thank you. Our engineering team will contact you within one
+                    working day.
                   </p>
                   <button
                     onClick={() => setSent(false)}
@@ -116,16 +124,41 @@ export default function Faq() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-<input {...SPAM_TRAP_PROPS} />
-                  <div className="font-display text-2xl font-bold text-white uppercase">Project enquiry</div>
+                  <input {...SPAM_TRAP_PROPS} />
+                  <div className="font-display text-2xl font-bold text-white uppercase">
+                    Project enquiry
+                  </div>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <input required name="name" placeholder="Full name *" className={field} />
-                    <input name="company" placeholder="Company" className={field} />
-                    <input required name="phone" type="tel" placeholder="Phone *" className={field} />
-                    <input required name="email" type="email" placeholder="Email *" className={field} />
+                    <input
+                      required
+                      name="name"
+                      placeholder="Full name *"
+                      className={field}
+                    />
+                    <input
+                      name="company"
+                      placeholder="Company"
+                      className={field}
+                    />
+                    <input
+                      required
+                      name="phone"
+                      type="tel"
+                      placeholder="Phone *"
+                      className={field}
+                    />
+                    <input
+                      required
+                      name="email"
+                      type="email"
+                      placeholder="Email *"
+                      className={field}
+                    />
                   </div>
                   <div>
-                    <div className="mb-2 text-[13px] text-steel-300">What are you building?</div>
+                    <div className="mb-2 text-[13px] text-steel-300">
+                      What are you building?
+                    </div>
                     <ToggleGroup.Root
                       type="single"
                       value={type}
@@ -145,25 +178,46 @@ export default function Faq() {
                     </ToggleGroup.Root>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <input name="area" placeholder="Approx. area (sq ft)" className={field} />
-                    <input name="location" placeholder="Project location" className={field} />
+                    <input
+                      name="area"
+                      placeholder="Approx. area (sq ft)"
+                      className={field}
+                    />
+                    <input
+                      name="location"
+                      placeholder="Project location"
+                      className={field}
+                    />
                   </div>
-                  <textarea name="message" rows={4} placeholder="Span, height, crane, timeline…" className={field} />
+                  <textarea
+                    name="message"
+                    rows={4}
+                    placeholder="Span, height, crane, timeline…"
+                    className={field}
+                  />
                   <button
                     type="submit"
                     disabled={sending}
                     className="disabled:cursor-wait disabled:opacity-70 group flex w-full items-center justify-center gap-2.5 bg-brand-500 py-4 font-display text-[15px] font-semibold tracking-[0.1em] text-white uppercase transition hover:bg-brand-400"
                   >
-                    {sending ? "Sending…" : "Send enquiry"} <LuSend className="transition group-hover:translate-x-1" />
+                    {sending ? "Sending…" : "Send enquiry"}{" "}
+                    <LuSend className="transition group-hover:translate-x-1" />
                   </button>
-                {error && <p role="alert" className="text-[14px] text-red-300">{error}</p>}
-</form>
+                  {error && (
+                    <p role="alert" className="text-[14px] text-red-300">
+                      {error}
+                    </p>
+                  )}
+                </form>
               )}
             </div>
           </Reveal>
         </div>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
     </section>
   );
 }

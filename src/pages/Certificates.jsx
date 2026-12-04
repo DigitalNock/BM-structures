@@ -84,7 +84,7 @@ export default function Certificates() {
                       size={20}
                     />
                     <div>
-                      <h3 className="text-xl leading-tight font-bold uppercase">
+                      <h3 className="text-base leading-tight font-bold capitalize transition group-hover:text-brand-500">
                         {c.title}
                       </h3>
                       <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-steel-400 uppercase">

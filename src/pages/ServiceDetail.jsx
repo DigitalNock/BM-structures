@@ -63,7 +63,7 @@ export default function ServiceDetail({ slug }) {
         eyebrow={x.group === "Product" ? "Our products" : "Our services"}
         title={x.title}
         text={x.short}
-        crumbs={[["Services", "/services"], [x.title]]}
+        crumbs={[["Services", "/services"]]}
         image={x.hero}
       ></PageHero>
 
@@ -85,7 +85,7 @@ export default function ServiceDetail({ slug }) {
 
             <Reveal>
               <div className="eyebrow">Overview</div>
-              <h2 className="mt-3 text-3xl leading-tight font-bold uppercase sm:text-4xl">
+              <h2 className="mt-3 text-3xl leading-tight font-bold capitalize sm:text-4xl">
                 {x.title}
               </h2>
               {x.intro.map((p) => (
@@ -99,7 +99,7 @@ export default function ServiceDetail({ slug }) {
             </Reveal>
 
             <Reveal className="mt-12">
-              <h3 className="text-2xl font-bold uppercase">What's included</h3>
+              <h3 className="text-2xl font-bold capitalize">What's included</h3>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {x.features.map((f) => (
                   <li
@@ -116,7 +116,7 @@ export default function ServiceDetail({ slug }) {
             </Reveal>
 
             <Reveal className="mt-12">
-              <h3 className="text-2xl font-bold uppercase">Specifications</h3>
+              <h3 className="text-2xl font-bold capitalize">Specifications</h3>
               <dl className="mt-5 border-t border-steel-200">
                 {x.specs.map(([k, v]) => (
                   <div
@@ -135,7 +135,7 @@ export default function ServiceDetail({ slug }) {
             </Reveal>
 
             <Reveal className="mt-12">
-              <h3 className="text-2xl font-bold uppercase">Applications</h3>
+              <h3 className="text-2xl font-bold capitalize">Applications</h3>
               <div className="mt-5 flex flex-wrap gap-2">
                 {x.applications.map((a) => (
                   <span
@@ -150,15 +150,15 @@ export default function ServiceDetail({ slug }) {
 
             {/* how we deliver */}
             <Reveal className="mt-12">
-              <h3 className="text-2xl font-bold uppercase">How we deliver</h3>
+              <h3 className="text-2xl font-bold capitalize">How we deliver</h3>
               <ol className="mt-5 grid gap-px bg-steel-200 sm:grid-cols-2 xl:grid-cols-4">
                 {STEPS.map(([t, d], i) => (
                   <li key={t} className="bg-white p-5">
                     <span className="font-display text-3xl font-bold text-steel-300">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h4 className="mt-1 text-lg font-bold uppercase">{t}</h4>
-                    <p className="mt-1 text-[14px] leading-relaxed text-steel-500">
+                    <h4 className="mt-1 text-base font-bold capitalize">{t}</h4>
+                    <p className="mt-1 text-[12px] leading-relaxed text-steel-500">
                       {d}
                     </p>
                   </li>
@@ -168,7 +168,7 @@ export default function ServiceDetail({ slug }) {
 
             {/* photos */}
             <Reveal className="mt-12">
-              <h3 className="text-2xl font-bold uppercase">Photos</h3>
+              <h3 className="text-2xl font-bold capitalize">Photos</h3>
               <div className="mt-5 grid grid-cols-2 gap-3">
                 {photos.map((ph, i) => (
                   <button
@@ -200,7 +200,7 @@ export default function ServiceDetail({ slug }) {
                 <span className="font-mono text-[11px] tracking-[0.14em] text-steel-400 uppercase">
                   Next {next.group.toLowerCase()}
                 </span>
-                <span className="mt-1 block font-display text-2xl font-bold uppercase">
+                <span className="mt-1 block font-display text-2xl font-bold capitalize">
                   {next.title}
                 </span>
               </span>

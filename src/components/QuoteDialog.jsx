@@ -29,7 +29,10 @@ export default function QuoteDialog({ open, onOpenChange, prefill = {} }) {
     e.preventDefault();
     setSending(true);
     setError("");
-    const res = await sendEnquiry(e.currentTarget, { type, source: "Quote popup" });
+    const res = await sendEnquiry(e.currentTarget, {
+      type,
+      source: "Quote popup",
+    });
     setSending(false);
     if (res.ok) setSent(true);
     else setError(res.error);
@@ -44,28 +47,39 @@ export default function QuoteDialog({ open, onOpenChange, prefill = {} }) {
             {/* left panel */}
             <div className="blueprint relative hidden bg-navy-900 p-8 text-white md:block">
               <div className="eyebrow text-brand-300">Free consultation</div>
-              <Dialog.Title className="mt-4 font-display text-4xl leading-none font-bold text-white uppercase">
+              <Dialog.Title className="mt-4 font-display text-4xl leading-none font-bold text-white capitalize sm:text-xl">
                 Let's engineer your building
               </Dialog.Title>
               <Dialog.Description className="mt-4 text-[15px] leading-relaxed text-steel-300">
-                Share a few details. Our engineer will call you back within one working day with a preliminary layout and budget range.
+                Share a few details. Our engineer will call you back within one
+                working day with a preliminary layout and budget range.
               </Dialog.Description>
               <ul className="mt-8 space-y-3 text-[15px] text-steel-200">
-                {["Preliminary design & steel estimate", "Indicative budget and timeline", "No obligation, no spam"].map((t) => (
+                {[
+                  "Preliminary design & steel estimate",
+                  "Indicative budget and timeline",
+                  "No obligation, no spam",
+                ].map((t) => (
                   <li key={t} className="flex gap-3">
-                    <LuCircleCheck className="mt-0.5 shrink-0 text-brand-300" /> {t}
+                    <LuCircleCheck className="mt-0.5 shrink-0 text-brand-300" />{" "}
+                    {t}
                   </li>
                 ))}
               </ul>
               {prefill.details && (
                 <div className="mt-8 border border-brand-300/30 bg-white/5 p-4 font-mono text-[12px] leading-relaxed text-brand-100">
-                  <div className="mb-1 text-[10px] tracking-[0.18em] text-brand-300 uppercase">From your estimate</div>
+                  <div className="mb-1 text-[10px] tracking-[0.18em] text-brand-300 uppercase">
+                    From your estimate
+                  </div>
                   {prefill.details}
                 </div>
               )}
               <div className="mt-10 border-t border-white/10 pt-6 text-sm text-steel-300">
                 Prefer to talk?{" "}
-                <a className="font-semibold text-white underline-offset-4 hover:underline" href={COMPANY.phoneHref}>
+                <a
+                  className="font-semibold text-white underline-offset-4 hover:underline"
+                  href={COMPANY.phoneHref}
+                >
                   {COMPANY.phone}
                 </a>
               </div>
@@ -73,7 +87,10 @@ export default function QuoteDialog({ open, onOpenChange, prefill = {} }) {
 
             {/* form */}
             <div className="relative p-6 sm:p-8">
-              <Dialog.Close className="absolute top-4 right-4 grid size-10 place-items-center text-steel-500 transition hover:bg-steel-100 hover:text-navy-900" aria-label="Close">
+              <Dialog.Close
+                className="absolute top-4 right-4 grid size-10 place-items-center text-steel-500 transition hover:bg-steel-100 hover:text-navy-900"
+                aria-label="Close"
+              >
                 <LuX size={20} />
               </Dialog.Close>
 
@@ -82,31 +99,69 @@ export default function QuoteDialog({ open, onOpenChange, prefill = {} }) {
                   <div className="grid size-16 place-items-center rounded-full bg-brand-50 text-brand-500">
                     <LuCircleCheck size={34} />
                   </div>
-                  <h3 className="mt-5 text-3xl font-bold uppercase">Thank you</h3>
-                  <p className="mt-2 max-w-sm text-steel-500">Your enquiry has reached our engineering team. We'll get back to you within one working day.</p>
+                  <h3 className="mt-5 text-3xl font-bold uppercase">
+                    Thank you
+                  </h3>
+                  <p className="mt-2 max-w-sm text-steel-500">
+                    Your enquiry has reached our engineering team. We'll get
+                    back to you within one working day.
+                  </p>
                   <Dialog.Close className="mt-7 bg-navy-900 px-6 py-3 font-display text-sm font-semibold tracking-[0.1em] text-white uppercase hover:bg-navy-800">
                     Close
                   </Dialog.Close>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-<input {...SPAM_TRAP_PROPS} />
+                  <input {...SPAM_TRAP_PROPS} />
                   <div className="md:hidden">
                     <div className="eyebrow">Free consultation</div>
-                    <h3 className="mt-2 text-3xl font-bold uppercase">Get a quote</h3>
+                    <h3 className="mt-2 text-3xl font-bold uppercase">
+                      Get a quote
+                    </h3>
                   </div>
-                  <div className="hidden text-sm font-semibold tracking-[0.14em] text-navy-900 uppercase md:block">Project enquiry</div>
+                  <div className="hidden text-sm font-semibold tracking-[0.14em] text-navy-900 uppercase md:block">
+                    Project enquiry
+                  </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <input required name="name" placeholder="Full name *" className={field} />
-                    <input name="company" placeholder="Company" className={field} />
-                    <input required name="phone" type="tel" placeholder="Phone *" className={field} />
-                    <input required name="email" type="email" placeholder="Email *" className={field} />
+                    <input
+                      required
+                      name="name"
+                      placeholder="Full name *"
+                      className={field}
+                    />
+                    <input
+                      name="company"
+                      placeholder="Company"
+                      className={field}
+                    />
+                    <input
+                      required
+                      name="phone"
+                      type="tel"
+                      placeholder="Phone *"
+                      className={field}
+                    />
+                    <input
+                      required
+                      name="email"
+                      type="email"
+                      placeholder="Email *"
+                      className={field}
+                    />
                   </div>
 
                   <div>
-                    <div className="mb-2 text-[13px] font-medium text-steel-500">Building type</div>
-                    <ToggleGroup.Root type="single" value={type} onValueChange={(v) => setType(v)} className="flex flex-wrap gap-2" aria-label="Building type">
+                    <div className="mb-2 text-[13px] font-medium text-steel-500">
+                      Building type
+                    </div>
+                    <ToggleGroup.Root
+                      type="single"
+                      value={type}
+                      onValueChange={(v) => setType(v)}
+                      className="flex flex-wrap gap-2"
+                      aria-label="Building type"
+                    >
                       {QUOTE_TYPES.map((t) => (
                         <ToggleGroup.Item
                           key={t}
@@ -120,19 +175,49 @@ export default function QuoteDialog({ open, onOpenChange, prefill = {} }) {
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <input name="area" placeholder="Approx. built-up area (sq ft)" className={field} />
-                    <input name="location" placeholder="Project location" className={field} />
+                    <input
+                      name="area"
+                      placeholder="Approx. built-up area (sq ft)"
+                      className={field}
+                    />
+                    <input
+                      name="location"
+                      placeholder="Project location"
+                      className={field}
+                    />
                   </div>
-                  <textarea name="message" rows={4} defaultValue={prefill.details ? `Estimator inputs: ${prefill.details}\n` : ""} placeholder="Tell us about your project" className={field} />
+                  <textarea
+                    name="message"
+                    rows={4}
+                    defaultValue={
+                      prefill.details
+                        ? `Estimator inputs: ${prefill.details}\n`
+                        : ""
+                    }
+                    placeholder="Tell us about your project"
+                    className={field}
+                  />
 
-                  <button type="submit"
- disabled={sending}
- className="disabled:cursor-wait disabled:opacity-70 group inline-flex w-full items-center justify-center gap-2.5 bg-brand-500 px-6 py-4 font-display text-[15px] font-semibold tracking-[0.1em] text-white uppercase transition hover:bg-brand-600">
-                    {sending ? "Sending…" : "Send enquiry"} <LuSend className="transition group-hover:translate-x-1" />
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="disabled:cursor-wait disabled:opacity-70 group inline-flex w-full items-center justify-center gap-2.5 bg-brand-500 px-6 py-4 font-display text-[15px] font-semibold tracking-[0.1em] text-white uppercase transition hover:bg-brand-600"
+                  >
+                    {sending ? "Sending…" : "Send enquiry"}{" "}
+                    <LuSend className="transition group-hover:translate-x-1" />
                   </button>
-                  <p className="text-center text-[12px] text-steel-400">By submitting you agree to be contacted about your enquiry.</p>
-                {error && <p role="alert" className="text-center text-[14px] text-red-600">{error}</p>}
-</form>
+                  <p className="text-center text-[12px] text-steel-400">
+                    By submitting you agree to be contacted about your enquiry.
+                  </p>
+                  {error && (
+                    <p
+                      role="alert"
+                      className="text-center text-[14px] text-red-600"
+                    >
+                      {error}
+                    </p>
+                  )}
+                </form>
               )}
             </div>
           </div>

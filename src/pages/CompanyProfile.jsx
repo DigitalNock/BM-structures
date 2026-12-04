@@ -88,7 +88,7 @@ export default function CompanyProfile() {
                 <div className="font-mono text-[11px] tracking-[0.16em] text-steel-300 uppercase">
                   Led by
                 </div>
-                <div className="mt-1 font-display text-2xl font-bold uppercase">
+                <div className="mt-1 font-display text-2xl font-bold capitalize">
                   {COMPANY.contactPerson.name}
                 </div>
                 <div className="text-[14px] text-steel-200">
@@ -164,7 +164,7 @@ export default function CompanyProfile() {
                 <span className="grid size-14 place-items-center bg-navy-900 text-white transition group-hover:bg-brand-500">
                   <I size={26} />
                 </span>
-                <h3 className="mt-6 text-2xl font-bold uppercase">{t}</h3>
+                <h3 className="mt-6 text-2xl font-bold capitalize">{t}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-steel-500">
                   {d}
                 </p>
@@ -204,7 +204,7 @@ export default function CompanyProfile() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1">
-                  <span className="block font-display text-xl font-bold uppercase">
+                  <span className="block font-display text-xl font-bold capitalize transition group-hover:text-brand-500">
                     {x.title}
                   </span>
                   <span className="font-mono text-[10px] tracking-[0.14em] text-steel-400 uppercase">
@@ -238,7 +238,7 @@ export default function CompanyProfile() {
                   <span className="font-mono text-[12px] text-brand-500">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="text-xl font-bold uppercase">{t}</h3>
+                  <h3 className="text-xl font-bold capitalize">{t}</h3>
                 </div>
                 <p className="mt-2 text-[15px] leading-relaxed text-steel-500">
                   {d}
@@ -269,26 +269,13 @@ export default function CompanyProfile() {
                 <span className="font-display text-4xl font-bold text-steel-200">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 text-lg font-bold uppercase">{s.t}</h3>
+                <h3 className="mt-2 text-lg font-bold capitalize">{s.t}</h3>
                 <p className="mt-1.5 text-[14px] leading-relaxed text-steel-500">
                   {s.d}
                 </p>
               </Reveal>
             ))}
           </ol>
-          <Reveal className="mt-10 flex flex-wrap items-center gap-3">
-            <span className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-steel-500 uppercase">
-              <LuHardHat className="text-brand-500" /> Designed to
-            </span>
-            {STANDARDS.map((s) => (
-              <span
-                key={s}
-                className="border border-steel-200 bg-white px-3 py-1.5 font-mono text-[12px] text-navy-800"
-              >
-                {s}
-              </span>
-            ))}
-          </Reveal>
         </div>
       </section>
 

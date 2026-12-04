@@ -132,7 +132,7 @@ export default function Process() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="pc-in pr-12 font-display text-lg leading-tight font-bold capitalize lg:pr-0 lg:text-[12px]">
+                    <h3 className="pc-in pr-12 font-display text-lg leading-tight font-bold capitalize lg:pr-0 lg:text-[20px]">
                       {s.t}
                     </h3>
                     <p className="pc-in mt-3 max-w-[30ch] text-[15px] leading-relaxed text-steel-500">

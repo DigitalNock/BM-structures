@@ -35,33 +35,6 @@ function Tabs({ filter }) {
     completed: PROJECTS.length,
     ongoing: PROJECTS_IN_HAND.length,
   };
-  return (
-    <div
-      className="flex flex-wrap gap-2 border-b border-steel-200 pb-6"
-      role="tablist"
-      aria-label="Project status"
-    >
-      {TABS.map(([k, label, href]) => {
-        const on = k === filter;
-        return (
-          <Link
-            key={k}
-            to={href}
-            role="tab"
-            aria-selected={on}
-            className={`inline-flex items-center gap-2 border px-5 py-3 font-display text-[14px] font-semibold tracking-[0.1em] uppercase transition ${on ? "border-navy-900 bg-navy-900 text-white" : "border-steel-200 text-navy-900 hover:border-navy-900"}`}
-          >
-            {label}
-            <span
-              className={`font-mono text-[11px] ${on ? "text-steel-300" : "text-steel-400"}`}
-            >
-              {String(counts[k]).padStart(2, "0")}
-            </span>
-          </Link>
-        );
-      })}
-    </div>
-  );
 }
 
 /* numbered list card (handed over / locations) */
@@ -191,7 +164,7 @@ export default function ProjectsPage({ filter = "all" }) {
         image="/projects/pyramid-interior.webp"
       />
 
-      <section ref={root} className="bg-white pt-16 sm:pt-24">
+      <section ref={root} className="bg-white pt-16 sm:pt-8">
         <div className="container-x">
           <Tabs filter={filter} />
         </div>
@@ -211,7 +184,7 @@ export default function ProjectsPage({ filter = "all" }) {
 
         {/* completed: photos */}
         {showCompleted && (
-          <div className="container-x pt-20">
+          <div className="container-x pt-10">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <SectionHeading
                 index={filter === "all" ? "02" : "01"}

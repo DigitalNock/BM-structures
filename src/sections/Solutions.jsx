@@ -4,7 +4,12 @@ import SectionHeading from "../components/ui/SectionHeading";
 import { SERVICE_PAGES } from "../data/pages";
 import { Link } from "../lib/router";
 import { useQuote } from "../components/QuoteContext";
-import { gsap, ScrollTrigger, useGsap, prefersReducedMotion } from "../lib/gsap";
+import {
+  gsap,
+  ScrollTrigger,
+  useGsap,
+  prefersReducedMotion,
+} from "../lib/gsap";
 
 /**
  * Section 06: our services & products (all 11, from SERVICE_PAGES in data/pages.js).
@@ -84,10 +89,16 @@ function SolutionCard({ s, i, onEnquire }) {
 
       {/* text */}
       <div className="relative flex flex-1 flex-col p-6 sm:p-7">
-        <h3 className="text-xl font-bold capitalize transition-colors group-hover:text-white">
+        <h3
+          className="text-lg font-bold capitalize transition-colors group-hover:text-white"
+          style={{ textAlign: "center" }}
+        >
           <Link to={`/services/${s.key}`}>{s.title}</Link>
         </h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-steel-500 transition-colors group-hover:text-steel-300">
+        <p
+          className="mt-2 text-[15px] leading-relaxed text-steel-500 transition-colors group-hover:text-steel-300"
+          style={{ textAlign: "center" }}
+        >
           {s.text}
         </p>
         <div className="mt-auto flex items-center justify-between pt-5">
@@ -141,8 +152,8 @@ export default function Solutions() {
             accent="products."
           />
           <p className="max-w-sm text-[16px] text-steel-500">
-            From fabrication and erection to pyramids, tanks and roofing
-            sheets, delivered by one team.
+            From fabrication and erection to pyramids, tanks and roofing sheets,
+            delivered by one team.
           </p>
         </div>
 
