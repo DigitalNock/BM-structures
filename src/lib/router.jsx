@@ -3,7 +3,7 @@ import { ScrollTrigger } from "./gsap";
 
 /**
  * Tiny router (no extra package needed).
- *  - Real site: clean URLs like /services/tanks using the History API.
+ *  - Real site: clean URLs like /services/pyramid-structures using the History API.
  *    The server must send index.html for every path (see public/.htaccess).
  *  - Single-file demo preview (window.__BM_PREVIEW): pages switch in memory.
  *

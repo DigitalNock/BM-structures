@@ -65,16 +65,21 @@ export default function Clientele() {
               <Reveal
                 key={c.name}
                 delay={(i % 3) * 50}
-                className="group flex items-start gap-4 bg-white p-5 transition hover:bg-steel-50"
+                className="group flex items-center gap-4 bg-white p-5 transition hover:bg-steel-50"
               >
                 {c.logo ? (
-                  <img
-                    src={c.logo}
-                    alt=""
-                    className="size-12 shrink-0 object-contain"
-                  />
+                  <span
+                    className={`grid h-20 w-32 shrink-0 place-items-center border border-steel-200 p-2 sm:h-24 sm:w-40 ${c.darkLogo ? "bg-navy-900" : "bg-white"}`}
+                  >
+                    <img
+                      src={c.logo}
+                      alt={`${c.name} logo`}
+                      loading="lazy"
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </span>
                 ) : (
-                  <span className="grid size-12 shrink-0 place-items-center bg-navy-900 font-display text-lg font-bold text-white transition group-hover:bg-brand-500">
+                  <span className="grid h-20 w-32 shrink-0 place-items-center bg-navy-900 font-display text-2xl font-bold text-white transition group-hover:bg-brand-500 sm:h-24 sm:w-40">
                     {c.name
                       .replace(/^The /, "")
                       .split(/\s+/)
@@ -144,15 +149,26 @@ export default function Clientele() {
             text="Design professionals we regularly work with."
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {ARCHITECTS.map(([firm, person], i) => (
+            {ARCHITECTS.map(([firm, person, logo], i) => (
               <Reveal
                 key={firm + person}
                 delay={(i % 3) * 60}
                 className="flex items-center gap-4 border border-steel-200 p-5"
               >
-                <span className="grid size-11 shrink-0 place-items-center border border-steel-200 text-steel-500">
-                  <LuDraftingCompass size={20} />
-                </span>
+                {logo ? (
+                  <span className="grid h-20 w-32 shrink-0 place-items-center border border-steel-200 bg-white p-2 sm:h-24 sm:w-40">
+                    <img
+                      src={logo}
+                      alt={`${firm} logo`}
+                      loading="lazy"
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </span>
+                ) : (
+                  <span className="grid h-20 w-32 shrink-0 place-items-center border border-steel-200 text-steel-400 sm:h-24 sm:w-40">
+                    <LuDraftingCompass size={30} />
+                  </span>
+                )}
                 <div>
                   <h3 className="text-[17px] leading-snug font-bold capitalize">
                     {firm}

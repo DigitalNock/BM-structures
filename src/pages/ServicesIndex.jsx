@@ -17,7 +17,7 @@ import {
 export default function ServicesIndex() {
   usePageMeta(
     `Services & Products | ${COMPANY.name}`,
-    "Fabrication & erection, civil works with aluminium sheet, tubular structures, tanks and roofing sheets by BMSES, Bengaluru.",
+    "Fabrication & erection, civil works with aluminium sheet, tubular structures, pyramids and roofing sheets by BMSES, Bengaluru.",
   );
   const root = useRef(null);
 
@@ -57,7 +57,7 @@ export default function ServicesIndex() {
         eyebrow="What we offer"
         title="Services"
         accent="& products."
-        text="From steel fabrication and erection to tanks and roofing sheets, one team delivers the complete job."
+        text="From steel fabrication and erection to pyramids and roofing sheets, one team delivers the complete job."
         crumbs={[["Services"]]}
         image="/projects/truss-erection.webp"
       />

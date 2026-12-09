@@ -152,7 +152,7 @@ export default function Solutions() {
             accent="products."
           />
           <p className="max-w-sm text-[16px] text-steel-500">
-            From fabrication and erection to pyramids, tanks and roofing sheets,
+            From fabrication and erection to pyramids and roofing sheets,
             delivered by one team.
           </p>
         </div>

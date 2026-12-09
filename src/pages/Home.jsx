@@ -18,7 +18,7 @@ import Faq from "../sections/Faq";
 export default function Home() {
   usePageMeta(
     "B M Structural Engineering Solutions | PEB, Steel Structures & Roofing, Bengaluru",
-    "Turnkey pre-engineered buildings, structural fabrication & erection, tubular structures, tanks and roofing sheets in Bengaluru.",
+    "Turnkey pre-engineered buildings, structural fabrication & erection, tubular structures, pyramids and roofing sheets in Bengaluru.",
   );
   return (
     <>

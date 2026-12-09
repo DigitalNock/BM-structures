@@ -6,7 +6,7 @@ import { gsap, useGsap, prefersReducedMotion } from "../../lib/gsap";
 
 /**
  * Banner at the top of every inner page.
- *  crumbs: [["Services", "/services"], ["Tanks"]]  (last one = current page)
+ *  crumbs: [["Services", "/services"], ["Pyramid Structures"]]  (last one = current page)
  *  image:  optional background photo (shown with a dark shade)
  */
 export default function PageHero({

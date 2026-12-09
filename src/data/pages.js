@@ -98,35 +98,6 @@ export const SERVICE_PAGES = [
     gallery: ["pyramid", "conveyor-gallery", "arched-hangar", "truss-erection"],
   },
   {
-    slug: "tanks",
-    cover: "/services/tanks.png",
-    group: "Service",
-    title: "Tanks",
-    short: "MS and SS storage tanks fabricated and installed to your capacity and use.",
-    hero: "/projects/plant-structure.webp", // TODO: real tank photo
-    ...P("plant-structure"),
-    intro: [
-      "We fabricate vertical and horizontal storage tanks, overhead tanks and process tanks in mild steel or stainless steel, complete with supporting structure, ladders and platforms.",
-      "Tanks are built to drawing, welded by qualified welders, leak-tested and painted or lined to suit what they will store.",
-    ],
-    features: [
-      "Vertical & horizontal storage tanks",
-      "Overhead water tanks with steel staging",
-      "Process & chemical tanks",
-      "Ladders, platforms & handrails",
-      "Hydro / leak testing before handover",
-      "Inside lining & outside painting",
-    ],
-    specs: [
-      ["Material", "Mild steel (IS 2062) or stainless steel 304 / 316"],
-      ["Capacity", "As per requirement"],
-      ["Testing", "Water-fill / hydro test, weld inspection"],
-      ["Finish", "Epoxy / food-grade lining, enamel outside"],
-    ],
-    applications: ["Water storage", "Fire-fighting water", "Diesel & oil storage", "Process industries", "Effluent treatment"],
-    gallery: ["plant-structure", "crane-plant", "conveyor-gallery", "production-hall"],
-  },
-  {
     slug: "pyramid-structures",
     cover: "/services/pyramidstructure.png",
     group: "Service",
@@ -333,6 +304,33 @@ export const CERTIFICATES = [
 export const ACCREDITATION = "Accredited Structural Consultant for Fabrication and Roofing Sheet for Aditya Birla Hindalco Industries Limited.";
 
 /* Clientele page: major projects executed / regular clients (company profile). */
+/* Client logos (files in /public/clients/). Key = client name exactly as in CLIENTS. */
+const CLIENT_LOGOS = {
+  "Silkroad Sugar P Ltd (Sugar Refinery)": "/clients/cecl.png",
+  "Godrej Tyson Foods Ltd.": "/clients/godrej-tyson.png",
+  "Sri Chamundeswari Sugars Ltd.": "/clients/chamundeswari-sugars.png",
+  "Sandeep Lead Alloys Ltd.": "/clients/sandeep-lead-alloys.png",
+  "AS MET Industries": "/clients/asmet.png",
+  "Regional Institute of Co-operative Management": "/clients/ricm.png",
+  "RMS Solar Power Pvt Ltd": "/clients/rms-solar.png",
+  "MSR Constructions": "/clients/msr-constructions.png",
+  "Icon Interiors": "/clients/icon-interiors.png",
+  "Prasaanth Tyres": "/clients/prasaanth-tyres.png",
+  "The Pyramid Spiritual Trust": "/clients/pyramid-spiritual-trust.png",
+  "Khoday India Limited": "/clients/khodays.png",
+  "Geltec Pvt Ltd": "/clients/geltec.png",
+  "Quantum Life Foundation": "/clients/quantum-life.png",
+  "Swami Vivekananda Yoga Anusandhana Samsthana": "/clients/svyasa.png",
+  "Shreans Daga Foundation, Pyramid Spiritual Trust": "/clients/shreans-daga.png",
+  "Nolamba Veerashaiva Sangha": "/clients/nolamba-sangha.png",
+  "Bharat Silks": "/clients/bharat-silks.png",
+  "Grotek Enterprises Pvt Ltd (Unit 2)": "/clients/grotek.png",
+  "Tenneco Federal Mogul Goetze (India) Ltd": "/clients/tenneco-federal-mogul.png",
+  "PITTI Engineering Ltd (Plant I)": "/clients/pitti.png",
+};
+/* white logos that need a dark tile behind them */
+const DARK_LOGOS = new Set(["Shreans Daga Foundation, Pyramid Spiritual Trust"]);
+
 export const CLIENTS = [
   ["Godrej Tyson Foods Ltd.", "Hoskote, Bangalore Rural"],
   ["Sri Chamundeswari Sugars Ltd.", "K M Doddi, Mandya"],
@@ -365,21 +363,21 @@ export const CLIENTS = [
   ["Grotek Enterprises Pvt Ltd (Unit 2)", "Malur Taluk, Kolar"],
   ["Tenneco Federal Mogul Goetze (India) Ltd", "Yelahanka, Bangalore"],
   ["PITTI Engineering Ltd (Plant I)", "Ranga Reddy District, Telangana"],
-].map(([name, place]) => ({ name, place, logo: null })); // add logo: "/clients/<file>.png" when available
+].map(([name, place]) => ({ name, place, logo: CLIENT_LOGOS[name] || null, darkLogo: DARK_LOGOS.has(name) }));
 
-/* Architects and structural engineers we work with */
+/* Architects and structural engineers we work with: [firm, person, logo (optional, in /public/clients/architects/)] */
 export const ARCHITECTS = [
-  ["Mistry Architects", "Mr. Anand"],
+  ["Mistry Architects", "Mr. Anand", "/clients/architects/mistry-architects.png"],
   ["Structural Consultant", "Mr. Shiv Kumar"],
-  ["Cauvery Associates", "Mr. Ganesh Shetty"],
-  ["Shuonya Nava Designs Pvt Ltd", "Mr. Chetan"],
-  ["Gowthamy Engineering Service", "Mr. Ramaniah"],
-  ["Studio Alaya Projects Pvt Ltd", "Mrs. Lavannya Goradia"],
+  ["Cauvery Associates", "Mr. Ganesh Shetty", "/clients/architects/cauvery-associates.png"],
+  ["Shuonya Nava Designs Pvt Ltd", "Mr. Chetan", "/clients/architects/shuonya-nava.png"],
+  ["Gowthamy Engineering Service", "Mr. Ramaniah", "/clients/architects/gowthamy.png"],
+  ["Studio Alaya Projects Pvt Ltd", "Mrs. Lavannya Goradia", "/clients/architects/studio-alaya.png"],
   ["Bharathi Prem Associates, LEED AP", "Mrs. Bharathi Prem"],
   ["Creative Concepts Architects & Interior", "Mrs. Rekha Sreenivas"],
   ["Shobha & Mahesh Associates", "Mr. Mahesh"],
-  ["Finishing Lines Design Studio", "Ar. Mrs. Sucharita Hazra"],
-  ["Radins Engineers", "Mr. Ranjith Shetty"],
+  ["Finishing Lines Design Studio", "Ar. Mrs. Sucharita Hazra", "/clients/architects/finishing-lines.png"],
+  ["Radins Engineers", "Mr. Ranjith Shetty", "/clients/architects/radins-engineers.png"],
 ];
 
 /* What clients say (short extracts from their letters) */

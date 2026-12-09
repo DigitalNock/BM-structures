@@ -20,7 +20,7 @@ import Reveal from "../components/ui/Reveal";
 export default function CompanyProfile() {
   usePageMeta(
     `Company Profile | ${COMPANY.name}`,
-    "About B M Structural Engineering Solutions, Bengaluru: turnkey steel buildings, fabrication, roofing and tanks.",
+    "About B M Structural Engineering Solutions, Bengaluru: turnkey steel buildings, fabrication, pyramids and roofing.",
   );
 
   return (
