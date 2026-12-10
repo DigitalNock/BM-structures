@@ -25,13 +25,17 @@ import NotFound from "./pages/NotFound";
 function Page() {
   const { path } = useRoute();
   if (path === "/") return <Home />;
-  if (path === "/about" || path === "/about/company-profile") return <CompanyProfile />;
+  if (path === "/about" || path === "/about/company-profile")
+    return <CompanyProfile />;
   if (path === "/about/certificates") return <Certificates />;
   if (path === "/services") return <ServicesIndex />;
-  if (path.startsWith("/services/")) return <ServiceDetail key={path} slug={path.split("/")[2]} />;
+  if (path.startsWith("/services/"))
+    return <ServiceDetail key={path} slug={path.split("/")[2]} />;
   if (path === "/projects") return <ProjectsPage key="all" filter="all" />;
-  if (path === "/projects/completed") return <ProjectsPage key="completed" filter="completed" />;
-  if (path === "/projects/ongoing") return <ProjectsPage key="ongoing" filter="ongoing" />;
+  if (path === "/projects/completed")
+    return <ProjectsPage key="completed" filter="completed" />;
+  if (path === "/projects/ongoing")
+    return <ProjectsPage key="ongoing" filter="ongoing" />;
   if (path === "/gallery") return <Gallery />;
   if (path === "/clientele") return <Clientele />;
   if (path === "/contact") return <ContactPage />;

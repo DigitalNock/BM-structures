@@ -327,6 +327,8 @@ const CLIENT_LOGOS = {
   "Grotek Enterprises Pvt Ltd (Unit 2)": "/clients/grotek.png",
   "Tenneco Federal Mogul Goetze (India) Ltd": "/clients/tenneco-federal-mogul.png",
   "PITTI Engineering Ltd (Plant I)": "/clients/pitti.png",
+  "Sansu Automotives Pvt Ltd": "/clients/sansu-enterprises.png",
+  "Diamond Enterprises": "/clients/diamond-enterprises.png",
 };
 /* white logos that need a dark tile behind them */
 const DARK_LOGOS = new Set(["Shreans Daga Foundation, Pyramid Spiritual Trust"]);
