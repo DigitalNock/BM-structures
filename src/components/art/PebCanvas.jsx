@@ -9,8 +9,10 @@ import PebSketch from "./PebSketch";
  *
  * draggable → visitors can spin the building with mouse / finger.
  * onFrame(view) → called every frame (for HUD counters).
+ * modelType → "peb" (default) or "pyramid" (lib/pyramidModel.js).
+ * view.current.paused = true → stops drawing (used when the canvas is hidden).
  */
-export default function PebCanvas({ view, draggable = false, className = "", onFrame, modelOptions, fallbackLabel = "24.0 M" }) {
+export default function PebCanvas({ view, draggable = false, className = "", onFrame, modelOptions, fallbackLabel = "24.0 M", modelType = "peb" }) {
   const mount = useRef(null);
   const [ready, setReady] = useState(false);
   const frameCb = useRef(onFrame);
@@ -21,8 +23,10 @@ export default function PebCanvas({ view, draggable = false, className = "", onF
     let cleanup = () => {};
     const el = mount.current;
 
-    Promise.all([import("three"), import("../../lib/pebModel")])
-      .then(([THREE, { createPebModel }]) => {
+    const loadModel = modelType === "pyramid" ? import("../../lib/pyramidModel") : import("../../lib/pebModel");
+    Promise.all([import("three"), loadModel])
+      .then(([THREE, mod]) => {
+        const createModel = modelType === "pyramid" ? mod.createPyramidModel : mod.createPebModel;
         if (disposed || !el) return;
         let renderer;
         try {
@@ -34,6 +38,7 @@ export default function PebCanvas({ view, draggable = false, className = "", onF
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;
+        renderer.localClippingEnabled = true; // pyramid build uses clipping planes
         renderer.domElement.style.cssText = "width:100%;height:100%;display:block;touch-action:pan-y";
         el.appendChild(renderer.domElement);
 
@@ -50,7 +55,7 @@ export default function PebCanvas({ view, draggable = false, className = "", onF
         rim.position.set(-30, 12, -30);
         scene.add(rim);
 
-        const model = createPebModel(THREE, modelOptions);
+        const model = createModel(THREE, modelOptions);
         scene.add(model.group);
 
         let W = 1,
@@ -107,8 +112,8 @@ export default function PebCanvas({ view, draggable = false, className = "", onF
           raf;
         const tick = () => {
           raf = requestAnimationFrame(tick);
-          if (!visible) return;
           const v = view.current;
+          if (!visible || v.paused) return;
           if (!down && Math.abs(vel) > 0.0001) {
             drag -= vel;
             vel *= 0.94;
@@ -162,7 +167,7 @@ export default function PebCanvas({ view, draggable = false, className = "", onF
 
   return (
     <div className={className}>
-      {!ready && (
+      {!ready && modelType === "peb" && (
         <div className="absolute inset-0 grid place-items-center p-6">
           <PebSketch spans={1} bays={7} eave={0.58} dims tone="dark" className="w-full max-w-xl" spanLabel={fallbackLabel} eaveLabel="8.0 M" />
         </div>
