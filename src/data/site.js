@@ -122,7 +122,7 @@ export const HERO = {
 export const STATS = [
   { value: 15, suffix: "+", label: "Years of experience" },
   { value: 30, suffix: "+", label: "Major clients" },
-  { value: 50000, suffix: "", label: "Sq ft roofed in one job (Geltec)" },
+  { value: 15, suffix: " Lakhs", label: "Sq ft roofed in one job (Geltec)" },
   { value: 180, suffix: " ft", label: "Maha Pyramid, 180 × 180 ft" },
 ];
 
