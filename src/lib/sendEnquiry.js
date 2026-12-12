@@ -1,9 +1,14 @@
 /**
- * Sends a form to /api/contact (see api/contact.js).
+ * Sends a form to the mail script:
+ *   Hostinger / PHP hosting → /api/contact.php (public/api/contact.php)
+ *   Vercel                  → /api/contact     (api/contact.js)
  *   const res = await sendEnquiry(formElement, { type, source: "Contact page" });
  *   res → { ok: true } or { ok: false, error: "message" }
  * In the single-file demo preview there is no server, so it just pretends to succeed.
  */
+// change to "/api/contact" if the site is hosted on Vercel again
+const MAIL_ENDPOINT = "/api/contact.php";
+
 export async function sendEnquiry(form, extra = {}) {
   const data = { ...Object.fromEntries(new FormData(form).entries()), ...extra, page: window.location.pathname };
   if (window.__BM_PREVIEW) {
@@ -11,7 +16,7 @@ export async function sendEnquiry(form, extra = {}) {
     return { ok: true };
   }
   try {
-    const r = await fetch("/api/contact", {
+    const r = await fetch(MAIL_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
