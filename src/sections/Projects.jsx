@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -101,7 +101,7 @@ export default function Projects() {
                 <div
                   className={`relative ${feature ? "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[520px]" : "aspect-[4/3]"}`}
                 >
-                  <img
+                  <img decoding="async"
                     src={p.img}
                     alt={p.title}
                     loading="lazy"
@@ -165,7 +165,7 @@ export default function Projects() {
             >
               <div className="grid lg:grid-cols-[1.6fr_1fr]">
                 <div className="relative bg-navy-950">
-                  <img
+                  <img loading="lazy" decoding="async"
                     key={open.full}
                     src={open.full}
                     alt={open.title}

@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import {
   LuWarehouse,
   LuCar,
@@ -118,7 +118,7 @@ export default function Industries() {
                 aria-label={`${x.t}: enquire about a building`}
               >
                 {src && (
-                  <img
+                  <img decoding="async"
                     src={src}
                     alt={`${x.t} pre-engineered building`}
                     loading="lazy"

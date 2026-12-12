@@ -16,8 +16,8 @@ export const COMPANY = {
   phoneHref: "tel:+919900162497",
   whatsapp: "919900162497",
   email: "balamurugan@bmstructural.in",
-  website: "www.bmstructural.in",
-  websiteHref: "https://www.bmstructural.in",
+  website: "bmstructural.in",
+  websiteHref: "https://bmstructural.in",
   hours: "Mon – Sat · 9:30 AM – 6:30 PM", // TODO confirm working hours
   office: "No. 26/2, Ground Floor, Behind Gangamma Temple, Jalahalli, Bengaluru – 560013",
   contactPerson: { name: "M.N Balamurugan", role: "BE Civil, MBA" },
@@ -29,9 +29,6 @@ export const COMPANY = {
   },
 };
 
-/* Header menu. Items with `children` open a dropdown.
-   TODO: point each sub-link at its own page or section once it exists
-   (for now they scroll to the nearest section on this page). */
 /* Header menu (same items, same order in the footer "Quick links").
    Services children are built from SERVICE_PAGES in data/pages.js. */
 export const NAV = [
@@ -102,9 +99,6 @@ export const SERVICES = [
   },
 ];
 
-/* design codes shown in the top bar and quality strip */
-export const STANDARDS = ["IS 800:2007", "IS 875", "MBMA", "AISC 360"]; // TODO confirm
-
 export const HERO = {
   eyebrow: "Pre-Engineered Steel Buildings",
   titleA: "Steel structures,",
@@ -122,7 +116,7 @@ export const HERO = {
 export const STATS = [
   { value: 15, suffix: "+", label: "Years of experience" },
   { value: 30, suffix: "+", label: "Major clients" },
-  { value: 15, suffix: " Lakhs", label: "Sq ft roofed in one job (Geltec)" },
+  { value: 15, suffix: " Lakhs", label: "Sq ft roofed " },
   { value: 180, suffix: " ft", label: "Maha Pyramid, 180 × 180 ft" },
 ];
 
@@ -139,45 +133,6 @@ export const ABOUT = {
     "All kinds of roofing solutions",
   ],
 };
-
-export const SOLUTIONS = [
-  {
-    key: "warehouse",
-    title: "Warehouses & Logistics", quote: "PEB building",
-    text: "Column-free storage halls with high eaves, dock canopies and racking-ready floors.",
-    art: { spans: 1, eave: 0.62, canopy: true },
-  },
-  {
-    key: "factory",
-    title: "Factories with Cranes", quote: "PEB building",
-    text: "Production buildings with crane runways from 5 T to 50 T and mezzanine floors.",
-    art: { spans: 1, eave: 0.72, crane: true },
-  },
-  {
-    key: "multispan",
-    title: "Multi-Span Buildings", quote: "PEB building",
-    text: "Large-footprint plants with interior columns where clear spans are not required.",
-    art: { spans: 2, eave: 0.55 },
-  },
-  {
-    key: "cold",
-    title: "Cold Storage", quote: "PEB building",
-    text: "Insulated PUF panel envelopes that hold temperature and cut energy bills.",
-    art: { spans: 1, eave: 0.5, insulated: true },
-  },
-  {
-    key: "commercial",
-    title: "Showrooms & Workshops", quote: "PEB building",
-    text: "Glazed frontages, service bays and branded façades on a steel frame.",
-    art: { spans: 1, eave: 0.48, glazed: true },
-  },
-  {
-    key: "special",
-    title: "Canopies & Special Structures", quote: "Steel structure",
-    text: "Fuel stations, parking sheds, walkways and complex structural steel.",
-    art: { spans: 1, eave: 0.42, openSides: true, canopy: true },
-  },
-];
 
 /* PEB anatomy (3D exploded view in sections/Anatomy.jsx).
    Order = bottom to top. cam = camera angle used when a system is selected. */
@@ -250,17 +205,6 @@ export const PROCESS = [
   { t: "Dispatch & Erection", d: "Sequenced delivery and erection by our own crews." },
   { t: "Handover", d: "Final inspection, as-built drawings and maintenance guidance." },
 ];
-
-export const COMPARISON = {
-  rows: [
-    ["Construction time", "30 – 50% faster: designed, fabricated & erected in parallel", "Slower, sequential site work"],
-    ["Structural weight", "Optimised tapered sections, lighter frames", "Uniform heavy sections"],
-    ["Clear span", "Column-free spans up to 90 m", "Limited spans, more columns"],
-    ["Foundation cost", "Lighter loads, smaller footings", "Heavier, costlier foundations"],
-    ["Future expansion", "Bolt-on bays at the end walls", "Difficult and expensive"],
-    ["Quality control", "Factory-made under controlled conditions", "Depends on site conditions"],
-  ],
-};
 
 export const INDUSTRIES = [
   { icon: "warehouse", t: "Logistics & 3PL" },

@@ -92,12 +92,12 @@ export default async function handler(req, res) {
           from,
           to: email,
           subject: `We received your enquiry · ${company}`,
-          text: `Dear ${name},\n\nThank you for contacting ${company}. Our engineering team will get back to you within one working day.\n\nPhone: ${env("COMPANY_PHONE", "+91 99001 62497")}\n${env("COMPANY_WEBSITE", "www.bmstructural.in")}`,
+          text: `Dear ${name},\n\nThank you for contacting ${company}. Our engineering team will get back to you within one working day.\n\nPhone: ${env("COMPANY_PHONE", "+91 99001 62497")}\n${env("COMPANY_WEBSITE", "https://bmstructural.in")}`,
           html:
             `<div style="max-width:560px;margin:auto;font:15px/1.6 Arial;color:#1f242b">` +
             `<p>Dear ${esc(name)},</p>` +
             `<p>Thank you for contacting <b>${esc(company)}</b>. Our engineering team will get back to you within one working day.</p>` +
-            `<p style="color:#4a5361">Phone: ${esc(env("COMPANY_PHONE", "+91 99001 62497"))}<br>${esc(env("COMPANY_WEBSITE", "www.bmstructural.in"))}</p>` +
+            `<p style="color:#4a5361">Phone: ${esc(env("COMPANY_PHONE", "+91 99001 62497"))}<br>${esc(env("COMPANY_WEBSITE", "https://bmstructural.in"))}</p>` +
             `<p style="color:#7e8a9a;font-size:12px">Experience · Dedication · Excellence</p></div>`,
         })
         .catch((e) => console.error("Auto-reply failed:", e.message));

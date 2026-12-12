@@ -1,4 +1,3 @@
-import React from "react";
 import { LuPhone, LuMail, LuLinkedin, LuYoutube, LuInstagram } from "react-icons/lu";
 import { COMPANY } from "../data/site";
 

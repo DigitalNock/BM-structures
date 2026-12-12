@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { LuScroll, LuVideo } from "react-icons/lu";
 import PebCanvas from "../components/art/PebCanvas";
 import { RISE } from "../data/site";

@@ -1,4 +1,3 @@
-import React from "react";
 import { LuArrowRight, LuPhone } from "react-icons/lu";
 import { COMPANY } from "../../data/site";
 import { useQuote } from "../QuoteContext";

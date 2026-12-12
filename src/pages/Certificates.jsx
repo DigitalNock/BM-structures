@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { LuFileBadge, LuZoomIn, LuShieldCheck, LuAward } from "react-icons/lu";
 import { usePageMeta } from "../lib/router";
 import { COMPANY } from "../data/site";
@@ -61,7 +61,7 @@ export default function Certificates() {
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-steel-100">
                     {c.img ? (
-                      <img
+                      <img decoding="async"
                         src={c.img}
                         alt={c.title}
                         loading="lazy"

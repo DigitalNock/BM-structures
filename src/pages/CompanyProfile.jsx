@@ -1,15 +1,6 @@
-import React from "react";
-import {
-  LuArrowRight,
-  LuCheck,
-  LuHardHat,
-  LuTarget,
-  LuEye,
-  LuAward,
-  LuShieldCheck,
-} from "react-icons/lu";
+import { LuArrowRight, LuCheck, LuTarget, LuEye, LuAward, LuShieldCheck } from "react-icons/lu";
 import { Link, usePageMeta } from "../lib/router";
-import { ABOUT, COMPANY, STATS, STANDARDS, PROCESS } from "../data/site";
+import { ABOUT, COMPANY, STATS, PROCESS } from "../data/site";
 import { SERVICE_PAGES, WHY_US, PROFILE, ACCREDITATION } from "../data/pages";
 import PageHero from "../components/page/PageHero";
 import CtaBand from "../components/page/CtaBand";
@@ -78,7 +69,7 @@ export default function CompanyProfile() {
           <Reveal delay={120} className="relative">
             <div className="pointer-events-none absolute -right-3 -bottom-3 size-full border border-steel-300" />
             <div className="relative aspect-[4/5] overflow-hidden bg-steel-200">
-              <img
+              <img decoding="async"
                 src="/projects/pyramid-interior.webp"
                 alt="Pyramid structure interior built by BMSES"
                 loading="lazy"

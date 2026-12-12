@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import SplitWords from "./SplitWords";
 import { gsap, useGsap, prefersReducedMotion } from "../../lib/gsap";
 

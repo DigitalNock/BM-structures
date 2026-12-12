@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 /** Fades/slides children in once they scroll into view. */
 export default function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest }) {

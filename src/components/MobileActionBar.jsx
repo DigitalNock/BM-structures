@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { LuPhone, LuArrowRight } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa";
 import { COMPANY } from "../data/site";

@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import * as Accordion from "@radix-ui/react-accordion";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
-import { LuPlus, LuPhone, LuSend, LuCircleCheck } from "react-icons/lu";
+import { LuPlus, LuSend, LuCircleCheck } from "react-icons/lu";
 import SectionHeading from "../components/ui/SectionHeading";
 import Reveal from "../components/ui/Reveal";
-import { FAQS, COMPANY, QUOTE_TYPES } from "../data/site";
+import { FAQS, QUOTE_TYPES } from "../data/site";
 import { sendEnquiry, SPAM_TRAP_PROPS } from "../lib/sendEnquiry";
 
 /**

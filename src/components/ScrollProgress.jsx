@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ScrollTrigger } from "../lib/gsap";
 
 /** Thin blue bar at the very top showing how far down the page you are. */

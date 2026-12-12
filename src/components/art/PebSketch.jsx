@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 /**
  * PebSketch: a parametric engineering-style line drawing of a PEB.

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   LuArrowRight,
   LuCheck,
@@ -12,7 +12,7 @@ import { COMPANY } from "../data/site";
 import { SERVICE_PAGES } from "../data/pages";
 import { useQuote } from "../components/QuoteContext";
 import PageHero from "../components/page/PageHero";
-import CtaBand from "../components/page/CtaBand";
+
 import Lightbox from "../components/page/Lightbox";
 import Reveal from "../components/ui/Reveal";
 import NotFound from "./NotFound";
@@ -75,7 +75,7 @@ export default function ServiceDetail({ slug }) {
             <Reveal className="relative mb-10">
               <div className="pointer-events-none absolute -right-3 -bottom-3 size-full border border-steel-300" />
               <div className="relative aspect-[16/9] overflow-hidden bg-steel-100">
-                <img
+                <img loading="lazy" decoding="async"
                   src={x.cover || DUMMY_IMAGE}
                   alt={x.title}
                   className="size-full object-cover"
@@ -177,7 +177,7 @@ export default function ServiceDetail({ slug }) {
                     className="group relative aspect-[4/3] overflow-hidden bg-steel-200"
                     aria-label={`Open photo ${i + 1}`}
                   >
-                    <img
+                    <img decoding="async"
                       src={ph.img}
                       alt={ph.title}
                       loading="lazy"

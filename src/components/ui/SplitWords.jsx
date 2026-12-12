@@ -1,5 +1,3 @@
-import React from "react";
-
 /**
  * Splits text into masked words so GSAP can slide each one up.
  * Animate the inner spans with the selector ".sw-w".

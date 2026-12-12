@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import {
   LuZoomIn,
@@ -7,7 +7,7 @@ import {
   LuCalendarCheck,
   LuTriangle,
 } from "react-icons/lu";
-import { Link, usePageMeta } from "../lib/router";
+import { usePageMeta } from "../lib/router";
 import { COMPANY, PROJECTS } from "../data/site";
 import { PROJECTS_IN_HAND, HANDED_OVER, LOCATIONS } from "../data/pages";
 import PageHero from "../components/page/PageHero";
@@ -221,7 +221,7 @@ export default function ProjectsPage({ filter = "all" }) {
                     className="relative aspect-[4/3] overflow-hidden bg-steel-200"
                     aria-label={`View ${p.title}`}
                   >
-                    <img
+                    <img decoding="async"
                       src={p.img}
                       alt={p.title}
                       loading="lazy"

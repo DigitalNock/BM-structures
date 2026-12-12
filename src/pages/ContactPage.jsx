@@ -1,4 +1,3 @@
-import React from "react";
 import {
   LuPhone,
   LuMail,
@@ -13,13 +12,13 @@ import { COMPANY } from "../data/site";
 import PageHero from "../components/page/PageHero";
 import EnquiryForm from "../components/page/EnquiryForm";
 import Reveal from "../components/ui/Reveal";
-
 /** /contact: contact cards, enquiry form, map. */
-const MAP_QUERY = encodeURIComponent(
-  `B M Structural Engineering Solutions, ${COMPANY.office}`,
-);
-const MAP_EMBED = `https://maps.google.com/maps?q=${MAP_QUERY}&z=15&output=embed`;
-const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
+// exact office pin (from Google Maps → Share → Embed a map)
+const MAP_EMBED =
+  "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3071.8700519471226!2d77.54893!3d13.057972999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDAzJzI4LjciTiA3N8KwMzInNTYuMiJF!5e0!3m2!1sen!2sin!4v1797056535877!5m2!1sen!2sin";
+// "Get directions" opens Google Maps at the same pin
+const MAP_LINK =
+  "https://www.google.com/maps/dir/?api=1&destination=13.057973,77.54893";
 
 export default function ContactPage() {
   usePageMeta(
@@ -134,9 +133,9 @@ export default function ContactPage() {
               <iframe
                 title="BMSES office on Google Maps"
                 src={MAP_EMBED}
-                className="absolute inset-0 h-full w-full"
+                className="absolute inset-0 h-full w-full border-0"
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
               />
             </div>

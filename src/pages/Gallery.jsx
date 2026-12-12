@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { LuZoomIn } from "react-icons/lu";
 import { usePageMeta } from "../lib/router";
@@ -76,7 +76,7 @@ export default function Gallery() {
                 className="gl-item group relative mb-4 block w-full break-inside-avoid overflow-hidden bg-steel-200"
                 aria-label={`Open ${g.title}`}
               >
-                <img
+                <img decoding="async"
                   src={g.img}
                   alt={g.title}
                   loading="lazy"

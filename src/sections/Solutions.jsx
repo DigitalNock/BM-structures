@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { LuArrowUpRight, LuArrowRight } from "react-icons/lu";
 import SectionHeading from "../components/ui/SectionHeading";
 import { SERVICE_PAGES } from "../data/pages";
@@ -71,7 +71,7 @@ function SolutionCard({ s, i, onEnquire }) {
         className="relative block aspect-[16/9] overflow-hidden bg-navy-900"
       >
         {s.img && (
-          <img
+          <img decoding="async"
             src={s.img}
             alt={`${s.title} by BM Structural`}
             loading="lazy"

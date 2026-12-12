@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { LuArrowRight, LuCheck, LuMouse } from "react-icons/lu";
 import SectionHeading from "../components/ui/SectionHeading";
 import { SERVICES } from "../data/site";
@@ -202,7 +202,7 @@ export default function Services() {
             </div>
 
             <div className="relative h-[calc(100svh-150px)] max-h-[600px] min-h-[420px] overflow-hidden border border-steel-200 bg-navy-900">
-              <img
+              <img loading="lazy" decoding="async"
                 key={s.img}
                 src={s.img}
                 alt={s.title}
@@ -254,7 +254,7 @@ export default function Services() {
             className="sv-card overflow-hidden border border-steel-200 bg-white"
           >
             <div className="relative aspect-[16/10]">
-              <img
+              <img decoding="async"
                 src={x.img}
                 alt={x.title}
                 loading="lazy"

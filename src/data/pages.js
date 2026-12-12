@@ -12,7 +12,7 @@ const P = (n) => ({ img: `/projects/${n}-sm.webp`, full: `/projects/${n}.webp` }
 export const SERVICE_PAGES = [
   {
     slug: "fabrication-erection",
-    cover: "/services/fabrication-erection.jpg",
+    cover: "/services/fabrication-erection.webp",
     group: "Service",
     title: "Fabrication & Erection",
     short: "Structural steel fabricated in our yard and erected on site by our own crews.",
@@ -41,7 +41,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "civil-contractor-aluminium-sheet",
-    cover: "/services/civil-aluminum-sheets.png",
+    cover: "/services/civil-aluminum-sheets.webp",
     group: "Service",
     title: "Civil Contractor – Aluminium Sheet",
     short: "Civil works with aluminium sheet roofing and cladding, completed by one contractor.",
@@ -70,7 +70,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "tubular-structures",
-    cover: "/services/tubular-strucutre.png",
+    cover: "/services/tubular-strucutre.webp",
     group: "Service",
     title: "Tubular Structures",
     short: "Light, strong pipe and hollow-section structures for long spans and feature roofs.",
@@ -99,7 +99,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "pyramid-structures",
-    cover: "/services/pyramidstructure.png",
+    cover: "/services/pyramidstructure.webp",
     group: "Service",
     title: "Pyramid Structures",
     short: "Meditation pyramids and pyramid buildings in steel, including the world's biggest meditation pyramid.",
@@ -128,7 +128,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "domes-atriums-skylights",
-    cover: "/services/polycarbonate-domes-atriums-skylights.png",
+    cover: "/services/polycarbonate-domes-atriums-skylights.webp",
     group: "Service",
     title: "Polycarbonate Domes, Atriums & Skylights",
     short: "Light-filled domes, atrium roofs and skylights in steel and polycarbonate.",
@@ -157,7 +157,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "shuffle",
-    cover: "/services/shuffle.png",
+    cover: "/services/shuffle.webp",
     group: "Product",
     title: "Shuffle",
     short: "Shuffle profile roofing sheet for industrial and commercial roofs.", // TODO confirm
@@ -179,7 +179,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "nano",
-    cover: "/services/nano.png",
+    cover: "/services/nano.webp",
     group: "Product",
     title: "Nano",
     short: "Nano roofing sheet: a light, durable option for everyday roofs.", // TODO confirm
@@ -201,7 +201,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "touch",
-    cover: "/services/touch.png",
+    cover: "/services/touch.webp",
     group: "Product",
     title: "Touch",
     short: "Touch roofing sheet with a smart finish for visible roofs.", // TODO confirm
@@ -223,7 +223,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "metal-sheet",
-    cover: "/services/metalsheets.png",
+    cover: "/services/metalsheets.webp",
     group: "Product",
     title: "Metal Sheet",
     short: "Colour-coated and plain metal sheets for roofing and wall cladding.",
@@ -245,7 +245,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "galvalume-sheet-roofing",
-    cover: "/services/galvalume-sheet-roofing.png",
+    cover: "/services/galvalume-sheet-roofing.webp",
     group: "Product",
     title: "Galvalume Sheet Roofing",
     short: "Aluminium-zinc coated steel roofing that resists rust for decades.",
@@ -306,29 +306,29 @@ export const ACCREDITATION = "Accredited Structural Consultant for Fabrication a
 /* Clientele page: major projects executed / regular clients (company profile). */
 /* Client logos (files in /public/clients/). Key = client name exactly as in CLIENTS. */
 const CLIENT_LOGOS = {
-  "Silkroad Sugar P Ltd (Sugar Refinery)": "/clients/cecl.png",
-  "Godrej Tyson Foods Ltd.": "/clients/godrej-tyson.png",
-  "Sri Chamundeswari Sugars Ltd.": "/clients/chamundeswari-sugars.png",
-  "Sandeep Lead Alloys Ltd.": "/clients/sandeep-lead-alloys.png",
-  "AS MET Industries": "/clients/asmet.png",
-  "Regional Institute of Co-operative Management": "/clients/ricm.png",
-  "RMS Solar Power Pvt Ltd": "/clients/rms-solar.png",
-  "MSR Constructions": "/clients/msr-constructions.png",
-  "Icon Interiors": "/clients/icon-interiors.png",
-  "Prasaanth Tyres": "/clients/prasaanth-tyres.png",
-  "The Pyramid Spiritual Trust": "/clients/pyramid-spiritual-trust.png",
-  "Khoday India Limited": "/clients/khodays.png",
-  "Geltec Pvt Ltd": "/clients/geltec.png",
-  "Quantum Life Foundation": "/clients/quantum-life.png",
-  "Swami Vivekananda Yoga Anusandhana Samsthana": "/clients/svyasa.png",
-  "Shreans Daga Foundation, Pyramid Spiritual Trust": "/clients/shreans-daga.png",
-  "Nolamba Veerashaiva Sangha": "/clients/nolamba-sangha.png",
-  "Bharat Silks": "/clients/bharat-silks.png",
-  "Grotek Enterprises Pvt Ltd (Unit 2)": "/clients/grotek.png",
-  "Tenneco Federal Mogul Goetze (India) Ltd": "/clients/tenneco-federal-mogul.png",
-  "PITTI Engineering Ltd (Plant I)": "/clients/pitti.png",
-  "Sansu Automotives Pvt Ltd": "/clients/sansu-enterprises.png",
-  "Diamond Enterprises": "/clients/diamond-enterprises.png",
+  "Silkroad Sugar P Ltd (Sugar Refinery)": "/clients/cecl.webp",
+  "Godrej Tyson Foods Ltd.": "/clients/godrej-tyson.webp",
+  "Sri Chamundeswari Sugars Ltd.": "/clients/chamundeswari-sugars.webp",
+  "Sandeep Lead Alloys Ltd.": "/clients/sandeep-lead-alloys.webp",
+  "AS MET Industries": "/clients/asmet.webp",
+  "Regional Institute of Co-operative Management": "/clients/ricm.webp",
+  "RMS Solar Power Pvt Ltd": "/clients/rms-solar.webp",
+  "MSR Constructions": "/clients/msr-constructions.webp",
+  "Icon Interiors": "/clients/icon-interiors.webp",
+  "Prasaanth Tyres": "/clients/prasaanth-tyres.webp",
+  "The Pyramid Spiritual Trust": "/clients/pyramid-spiritual-trust.webp",
+  "Khoday India Limited": "/clients/khodays.webp",
+  "Geltec Pvt Ltd": "/clients/geltec.webp",
+  "Quantum Life Foundation": "/clients/quantum-life.webp",
+  "Swami Vivekananda Yoga Anusandhana Samsthana": "/clients/svyasa.webp",
+  "Shreans Daga Foundation, Pyramid Spiritual Trust": "/clients/shreans-daga.webp",
+  "Nolamba Veerashaiva Sangha": "/clients/nolamba-sangha.webp",
+  "Bharat Silks": "/clients/bharat-silks.webp",
+  "Grotek Enterprises Pvt Ltd (Unit 2)": "/clients/grotek.webp",
+  "Tenneco Federal Mogul Goetze (India) Ltd": "/clients/tenneco-federal-mogul.webp",
+  "PITTI Engineering Ltd (Plant I)": "/clients/pitti.webp",
+  "Sansu Automotives Pvt Ltd": "/clients/sansu-enterprises.webp",
+  "Diamond Enterprises": "/clients/diamond-enterprises.webp",
 };
 /* white logos that need a dark tile behind them */
 const DARK_LOGOS = new Set(["Shreans Daga Foundation, Pyramid Spiritual Trust"]);
@@ -369,17 +369,17 @@ export const CLIENTS = [
 
 /* Architects and structural engineers we work with: [firm, person, logo (optional, in /public/clients/architects/)] */
 export const ARCHITECTS = [
-  ["Mistry Architects", "Mr. Anand", "/clients/architects/mistry-architects.png"],
+  ["Mistry Architects", "Mr. Anand", "/clients/architects/mistry-architects.webp"],
   ["Structural Consultant", "Mr. Shiv Kumar"],
-  ["Cauvery Associates", "Mr. Ganesh Shetty", "/clients/architects/cauvery-associates.png"],
-  ["Shuonya Nava Designs Pvt Ltd", "Mr. Chetan", "/clients/architects/shuonya-nava.png"],
-  ["Gowthamy Engineering Service", "Mr. Ramaniah", "/clients/architects/gowthamy.png"],
-  ["Studio Alaya Projects Pvt Ltd", "Mrs. Lavannya Goradia", "/clients/architects/studio-alaya.png"],
+  ["Cauvery Associates", "Mr. Ganesh Shetty", "/clients/architects/cauvery-associates.webp"],
+  ["Shuonya Nava Designs Pvt Ltd", "Mr. Chetan", "/clients/architects/shuonya-nava.webp"],
+  ["Gowthamy Engineering Service", "Mr. Ramaniah", "/clients/architects/gowthamy.webp"],
+  ["Studio Alaya Projects Pvt Ltd", "Mrs. Lavannya Goradia", "/clients/architects/studio-alaya.webp"],
   ["Bharathi Prem Associates, LEED AP", "Mrs. Bharathi Prem"],
   ["Creative Concepts Architects & Interior", "Mrs. Rekha Sreenivas"],
   ["Shobha & Mahesh Associates", "Mr. Mahesh"],
-  ["Finishing Lines Design Studio", "Ar. Mrs. Sucharita Hazra", "/clients/architects/finishing-lines.png"],
-  ["Radins Engineers", "Mr. Ranjith Shetty", "/clients/architects/radins-engineers.png"],
+  ["Finishing Lines Design Studio", "Ar. Mrs. Sucharita Hazra", "/clients/architects/finishing-lines.webp"],
+  ["Radins Engineers", "Mr. Ranjith Shetty", "/clients/architects/radins-engineers.webp"],
 ];
 
 /* What clients say (short extracts from their letters) */

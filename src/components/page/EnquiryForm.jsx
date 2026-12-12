@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { LuSend, LuCircleCheck } from "react-icons/lu";
 import { QUOTE_TYPES } from "../../data/site";

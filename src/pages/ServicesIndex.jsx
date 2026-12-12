@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { LuArrowRight } from "react-icons/lu";
 import { Link, usePageMeta } from "../lib/router";
 import { COMPANY } from "../data/site";
@@ -86,7 +86,7 @@ export default function ServicesIndex() {
                       className="svc-card group flex flex-col overflow-hidden border border-steel-200 bg-white transition hover:-translate-y-1 hover:shadow-[0_28px_60px_-30px_rgba(31,36,43,.5)]"
                     >
                       <div className="relative aspect-[16/10] overflow-hidden bg-steel-200">
-                        <img
+                        <img decoding="async"
                           src={x.img}
                           alt={x.title}
                           loading="lazy"

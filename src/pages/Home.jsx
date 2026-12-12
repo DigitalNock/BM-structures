@@ -1,4 +1,3 @@
-import React from "react";
 import { usePageMeta } from "../lib/router";
 import Hero from "../sections/Hero";
 import Stats from "../sections/Stats";

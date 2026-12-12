@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { STATS } from "../data/site";
 
 /* Section 04: count-up numbers strip */

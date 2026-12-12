@@ -1,7 +1,6 @@
-import React from "react";
 import { LuMapPin, LuQuote, LuDraftingCompass } from "react-icons/lu";
 import { usePageMeta } from "../lib/router";
-import { COMPANY, INDUSTRIES, STATS } from "../data/site";
+import { COMPANY } from "../data/site";
 import {
   CLIENTS,
   ARCHITECTS,
@@ -71,7 +70,7 @@ export default function Clientele() {
                   <span
                     className={`grid h-20 w-32 shrink-0 place-items-center border border-steel-200 p-2 sm:h-24 sm:w-40 ${c.darkLogo ? "bg-navy-900" : "bg-white"}`}
                   >
-                    <img
+                    <img decoding="async"
                       src={c.logo}
                       alt={`${c.name} logo`}
                       loading="lazy"
@@ -157,7 +156,7 @@ export default function Clientele() {
               >
                 {logo ? (
                   <span className="grid h-20 w-32 shrink-0 place-items-center border border-steel-200 bg-white p-2 sm:h-24 sm:w-40">
-                    <img
+                    <img decoding="async"
                       src={logo}
                       alt={`${firm} logo`}
                       loading="lazy"

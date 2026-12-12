@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { LuArrowRight, LuCalculator, LuVideo, LuMouse } from "react-icons/lu";
 import PebCanvas from "../components/art/PebCanvas";

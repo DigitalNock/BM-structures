@@ -1,5 +1,3 @@
-import React from "react";
-
 const VARIANTS = {
   primary: "bg-brand-500 text-white hover:bg-brand-600 shadow-[0_10px_30px_-10px_rgba(54,83,163,.7)]",
   dark: "bg-navy-900 text-white hover:bg-navy-800",

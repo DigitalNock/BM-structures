@@ -1,4 +1,3 @@
-import React from "react";
 import { QuoteProvider } from "./components/QuoteContext";
 import { RouterProvider, useRoute } from "./lib/router";
 import WhatsAppButton from "./components/WhatsAppButton";
@@ -10,16 +9,19 @@ import TopBar from "./sections/TopBar";
 import Navbar from "./sections/Navbar";
 import Footer from "./sections/Footer";
 
+import { lazy, Suspense } from "react";
 import Home from "./pages/Home";
-import CompanyProfile from "./pages/CompanyProfile";
-import Certificates from "./pages/Certificates";
-import ServicesIndex from "./pages/ServicesIndex";
-import ServiceDetail from "./pages/ServiceDetail";
-import ProjectsPage from "./pages/ProjectsPage";
-import Gallery from "./pages/Gallery";
-import Clientele from "./pages/Clientele";
-import ContactPage from "./pages/ContactPage";
-import NotFound from "./pages/NotFound";
+
+// inner pages load only when visited (smaller first download)
+const CompanyProfile = lazy(() => import("./pages/CompanyProfile"));
+const Certificates = lazy(() => import("./pages/Certificates"));
+const ServicesIndex = lazy(() => import("./pages/ServicesIndex"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Clientele = lazy(() => import("./pages/Clientele"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 /** Address → page. Add new pages here. */
 function Page() {
@@ -51,7 +53,9 @@ function Shell() {
       <TopBar />
       <Navbar />
       <main key={path}>
-        <Page />
+        <Suspense fallback={<div className="min-h-[70svh] bg-navy-900" />}>
+          <Page />
+        </Suspense>
       </main>
       <Footer />
       <WhatsAppButton />

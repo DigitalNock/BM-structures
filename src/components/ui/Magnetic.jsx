@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "../../lib/gsap";
 
 /** Wraps a button so it gently follows the cursor (desktop only). */

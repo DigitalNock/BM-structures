@@ -1,4 +1,3 @@
-import React from "react";
 import { LuArrowRight } from "react-icons/lu";
 import { Link, usePageMeta } from "../lib/router";
 import { COMPANY } from "../data/site";

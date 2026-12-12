@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { gsap, useGsap, prefersReducedMotion } from "../lib/gsap";
 import { LuCheck, LuArrowRight } from "react-icons/lu";
 import SectionHeading from "../components/ui/SectionHeading";
